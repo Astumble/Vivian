@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-12-12T00:10:40.021796Z",
+  "date": "2026-12-12",
+  "total_items": 4,
+  "items": [
+    {
+      "id": "project_c4764ac37ccd",
+      "project_name": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "summary": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "site_id": "github_trending",
+      "site_name": "GitHub Trending",
+      "recommend_reason_zh": "看看这个开源项目的「Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in c…」能力，判断能否用到你手头的任务中。",
+      "recommend_reason_en": "Take a look at what this open-source project offers (\"Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in c...\") and judge whether it fits a task you have on hand.",
+      "published_at": null,
+      "updated_at": null,
+      "recency_basis": null,
+      "observed_at": "2026-12-12T00:06:21.375429Z"
+    },
+    {
+      "id": "project_799d7395d3f7",
+      "project_name": "Claude Duet",
+      "url": "https://www.producthunt.com/products/claude",
+      "summary": "Proactive AI agent for work",
+      "site_id": "producthunt",
+      "site_name": "Product Hunt",
+      "recommend_reason_zh": "体验它主打的「Proactive AI agent for work」，看看是否解决你当前的问题。",
+      "recommend_reason_en": "Try what it promises (\"Proactive AI agent for work\") and see whether it solves a problem you have right now.",
+      "published_at": "2026-12-11T00:59:43Z",
+      "updated_at": "2026-12-11T23:54:23Z",
+      "recency_basis": "updated_at",
+      "observed_at": "2026-12-12T00:10:34.135861Z"
+    },
+    {
+      "id": "project_6426decba2ef",
+      "project_name": "cloudflare/security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "summary": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
+      "site_id": "github_trending",
+      "site_name": "GitHub Trending",
+      "recommend_reason_zh": "cloudflare/security-audit-skill 是面向编码代理的多阶段安全审计技能，产出可独立验证的机器可读发现，值得体验。",
+      "recommend_reason_en": "cloudflare/security-audit-skill is a coding-agent skill for multi-phase security audits that produce independently verified, machine-readable findings, making it worth opening to structure audits and keep results clear and checkable.",
+      "published_at": null,
+      "updated_at": null,
+      "recency_basis": null,
+      "observed_at": "2026-12-12T00:06:21.375429Z"
+    },
+    {
+      "id": "project_d4b48dfd8f3f",
+      "project_name": "Vibe Kids",
+      "url": "https://www.producthunt.com/products/vibe-kids",
+      "summary": "Vibe coding for kids: make games & teach AI, 5-12 year olds",
+      "site_id": "producthunt",
+      "site_name": "Product Hunt",
+      "recommend_reason_zh": "体验它主打的「Vibe coding for kids: make games & teach AI, 5-12 year olds」，看看是否解决你当前的问题。",
+      "recommend_reason_en": "Try what it promises (\"Vibe coding for kids: make games & teach AI, 5-12 year olds\") and see whether it solves a problem you have right now.",
+      "published_at": "2026-12-10T20:23:41Z",
+      "updated_at": "2026-12-11T23:57:53Z",
+      "recency_basis": "updated_at",
+      "observed_at": "2026-12-12T00:10:34.135861Z"
+    }
+  ],
+  "sources": [
+    {
+      "site_id": "github_trending",
+      "site_name": "GitHub Trending",
+      "ok": true,
+      "item_count": 15,
+      "duration_ms": 1949,
+      "error": null
+    },
+    {
+      "site_id": "producthunt",
+      "site_name": "Product Hunt",
+      "ok": true,
+      "item_count": 50,
+      "duration_ms": 736,
+      "error": null
+    }
+  ]
+}

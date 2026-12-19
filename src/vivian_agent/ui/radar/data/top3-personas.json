@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-12-10T01:45:41.645822Z",
+  "model": "deepseek-v4-flash",
+  "personas": [
+    {
+      "id": "cynic",
+      "name": "毒舌评论员"
+    },
+    {
+      "id": "paper-police",
+      "name": "较真党"
+    },
+    {
+      "id": "pragmatic",
+      "name": "实用派"
+    }
+  ],
+  "items": [
+    {
+      "story_id": "story_b4b9f476f807",
+      "title": "GitHub Copilot 代码审查支持严重级别筛选 / Severity filters for GitHub Copilot code review",
+      "url": "https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga",
+      "rank": 1,
+      "reviews": {
+        "cynic": {
+          "score": 66,
+          "review": "给审查意见加个严重级别筛选就算更新了？真正该改的是误报率。"
+        },
+        "paper-police": {
+          "score": 50,
+          "review": "官方changelog确认功能上线，可实际验证；但无论文、无评测数据，仅属产品公告。"
+        },
+        "pragmatic": {
+          "score": 74,
+          "review": "Copilot 审查评论能按严重级别过滤，噪音少一半，今天就能在设置里开。"
+        }
+      }
+    },
+    {
+      "story_id": "story_385024218f7b",
+      "title": "在符合条件的 coding Agent 中试用你的 Google AI Ultra 套餐 / Try your Google AI Ultra plan in eligible coding agents",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents",
+      "rank": 2,
+      "reviews": {
+        "cynic": {
+          "score": 48,
+          "review": "订阅权益外延算实事，但\"符合条件\"四个字后面通常藏着一页限制条款。"
+        },
+        "paper-police": {
+          "score": 32,
+          "review": "只是套餐适用范围的官方公告，无代码、无评测、无跑分，属产品更新而非技术证据。"
+        },
+        "pragmatic": {
+          "score": 72,
+          "review": "Ultra 订阅额度可直接喂给 coding agent，已订的省一笔 API 钱，没订的不必动。"
+        }
+      }
+    },
+    {
+      "story_id": "story_045dd64e11d1",
+      "title": "Switch AI — 你的 AI Agent 现在成了 Slack 或 Teams 里的队友 / Switch AI — Your AI agents are now teammates in Slack or Teams",
+      "url": "https://www.producthunt.com/products/switch-11",
+      "rank": 3,
+      "reviews": {
+        "cynic": {
+          "score": 33,
+          "review": "把bot拉进群就自称「队友」，Slack里这类同事早挤满工位了。"
+        },
+        "paper-police": {
+          "score": 18,
+          "review": "只有 Product Hunt 上架页和厂商自述，论文、代码、第三方评测一概没有，Agent 能力无从验证。"
+        },
+        "pragmatic": {
+          "score": 66,
+          "review": "想让 Agent 在 Slack 里接活可以试用，小团队产品，先拿一个频道试水别直接上生产。"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>AI 更新雷达 · 每日精选</title>
+<link>https://news.learnprompt.pro</link>
+<description>24 小时 AI 更新雷达的策展精选：官方发布、模型上新、高信号讨论。</description>
+<language>zh-cn</language>
+<lastBuildDate>Thu, 10 Dec 2026 01:29:53 +0000</lastBuildDate>
+<atom10:link xmlns:atom10="http://www.w3.org/2005/Atom" rel="self" type="application/rss+xml" href="https://news.learnprompt.pro/data/feed.xml"/>
+<item>
+<title>在符合条件的 coding Agent 中试用你的 Google AI Ultra 套餐 / Try your Google AI Ultra plan in eligible coding agents</title>
+<link>https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents</link>
+<guid isPermaLink="true">https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents</guid>
+<description>Ultra 订阅额度可直接喂给 coding agent，已订的省一笔 API 钱，没订的不必动。（Google AI Blog）</description>
+<category>官方更新</category>
+<pubDate>Wed, 09 Dec 2026 22:38:06 +0000</pubDate>
+</item>
+<item>
+<title>GitHub Copilot 代码审查支持严重级别筛选 / Severity filters for GitHub Copilot code review</title>
+<link>https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga</link>
+<guid isPermaLink="true">https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga</guid>
+<description>Copilot 审查评论能按严重级别过滤，噪音少一半，今天就能在设置里开。（GitHub Changelog）</description>
+<category>官方更新</category>
+<pubDate>Wed, 09 Dec 2026 22:36:10 +0000</pubDate>
+</item>
+<item>
+<title>用 Lenovo ThinkStation PGX（NVIDIA GB10）上的小语言模型，24 小时能做出什么 / What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)</title>
+<link>https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx</link>
+<guid isPermaLink="true">https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx</guid>
+<description>硬件厂商+黑客松样板项目，可参考小模型本地部署套路，但没开源代码就别花时间。（Hugging Face Blog）</description>
+<category>官方更新</category>
+<pubDate>Wed, 09 Dec 2026 19:14:53 +0000</pubDate>
+</item>
+<item>
+<title>人工智能消耗多少水和电？ / How much water and electricity does AI use?</title>
+<link>https://openai.com/index/how-much-water-and-electricity-does-ai-use</link>
+<guid isPermaLink="true">https://openai.com/index/how-much-water-and-electricity-does-ai-use</guid>
+<description>只是能耗与用水的透明度说明，无接口无价格，看完对今天写代码没影响。（OpenAI News）</description>
+<category>官方更新</category>
+<pubDate>Wed, 09 Dec 2026 23:40:33 +0000</pubDate>
+</item>
+<item>
+<title>创意编程：从 algorave 到量子计算 / Creative coding from algoraves to quantum computing</title>
+<link>https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing</link>
+<guid isPermaLink="true">https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing</guid>
+<description>播客聊天，没有可跑的代码或工具，听完也改不了今天的活。（GitHub AI &amp; ML）</description>
+<category>官方更新</category>
+<pubDate>Wed, 09 Dec 2026 18:29:37 +0000</pubDate>
+</item>
+<item>
+<title>会自己醒来的 Agent：CUGA 如何倾听、行动并回报结果 / Agents That Wake Up: How CUGA Listens, Acts and Reports Back</title>
+<link>https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up</link>
+<guid isPermaLink="true">https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up</guid>
+<description>事件驱动 Agent 的架构思路可借鉴，但没有现成 API 或能克隆的完整方案，先收藏再说。（Hugging Face Blog）</description>
+<category>官方更新</category>
+<pubDate>Wed, 09 Dec 2026 17:04:49 +0000</pubDate>
+</item>
+<item>
+<title>OpenAI 与 Moonshot 合作，引入更早期的干预措施以帮助预防暴力相关伤害 / OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm</title>
+<link>https://openai.com/index/violence-interventions-in-chatgpt</link>
+<guid isPermaLink="true">https://openai.com/index/violence-interventions-in-chatgpt</guid>
+<description>只是安全策略和干预流程更新，没接口没参数，写代码的今天不用改任何东西。（OpenAI News）</description>
+<category>官方更新</category>
+<pubDate>Wed, 09 Dec 2026 18:00:00 +0000</pubDate>
+</item>
+<item>
+<title>GitHub安全漏洞赏金计划12年回顾 / 12 years of the GitHub Security Bug Bounty program</title>
+<link>https://blog.github.com/security/2026-12-10-12-years-of-the-github-security-bug-bounty-program</link>
+<guid isPermaLink="true">https://blog.github.com/security/2026-12-10-12-years-of-the-github-security-bug-bounty-program</guid>
+<description>十二年回顾文，没有新规则新价格，赏金猎人扫一眼数据即可，普通开发者可以直接跳过。（GitHub AI &amp; ML）</description>
+<category>官方更新</category>
+<pubDate>Wed, 09 Dec 2026 17:01:50 +0000</pubDate>
+</item>
+<item>
+<title>我们正在共同设计一款面向政策制定者的 AI 研究助手。 / We’re co-designing an AI research assistant for policymakers.</title>
+<link>https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research</link>
+<guid isPermaLink="true">https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research</guid>
+<description>政策圈内部工具，无 API 无代码，开发者今天用不上，扫一眼就过。（Google AI Blog）</description>
+<category>官方更新</category>
+<pubDate>Wed, 09 Dec 2026 17:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Mazda 与 OpenAI 如何借助 Astra 重新构想汽车设计 / How Mazda and OpenAI are rethinking automotive design with Astra</title>
+<link>https://openai.com/index/mazda-openai-automotive-design-astra</link>
+<guid isPermaLink="true">https://openai.com/index/mazda-openai-automotive-design-astra</guid>
+<description>厂商案例软文，没工具没接口没价格，看完学不到能落地的做法。（OpenAI News）</description>
+<category>官方更新</category>
+<pubDate>Wed, 09 Dec 2026 16:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Anthropic推出Claude全新探索页面，支持企业内部共享与复用AI作品</title>
+<link>https://www.aibase.com/news/32809</link>
+<guid isPermaLink="true">https://www.aibase.com/news/32809</guid>
+<description>只对Claude企业版团队有用，能共享复用对话和产物；个人开发者暂时无感。（AIbase）</description>
+<category>行业动态</category>
+<pubDate>Thu, 10 Dec 2026 01:29:53 +0000</pubDate>
+</item>
+<item>
+<title>ChatGPT 上线新干预机制阻断有害对话，恰逢枪击案诉讼文件曝光</title>
+<link>https://www.aibase.com/news/32812</link>
+<guid isPermaLink="true">https://www.aibase.com/news/32812</guid>
+<description>安全策略收紧可能让模型拒答变多，做内容类应用的先测回归用例。（AIbase）</description>
+<category>行业动态</category>
+<pubDate>Thu, 10 Dec 2026 01:29:53 +0000</pubDate>
+</item>
+<item>
+<title>ChatGPT 连续两年登顶美区免费 iPhone 应用榜，Gemini 跃升至第二</title>
+<link>https://www.aibase.com/news/32810</link>
+<guid isPermaLink="true">https://www.aibase.com/news/32810</guid>
+<description>榜单只反映用户拉新，接口、价格、能力一样没变，扫一眼即可。（AIbase）</description>
+<category>行业动态</category>
+<pubDate>Thu, 10 Dec 2026 01:29:53 +0000</pubDate>
+</item>
+<item>
+<title>回归掌舵后仅领1美元年薪，英伟达重构高管薪酬体系释放什么信号?</title>
+<link>https://www.aibase.com/news/32808</link>
+<guid isPermaLink="true">https://www.aibase.com/news/32808</guid>
+<description>高管薪酬八卦，跟写代码没关系，等芯片降价或新卡发布再看。（AIbase）</description>
+<category>行业动态</category>
+<pubDate>Thu, 10 Dec 2026 01:29:53 +0000</pubDate>
+</item>
+<item>
+<title>纽约州放大招！霍楚尔拟借 AI 推动超 500 项改革，砍掉电报通知等奇葩规定</title>
+<link>https://www.aibase.com/news/32805</link>
+<guid isPermaLink="true">https://www.aibase.com/news/32805</guid>
+<description>政府借 AI 精简法规，跟你的代码选型没半毛钱关系，扫一眼就翻页。（AIbase）</description>
+<category>行业动态</category>
+<pubDate>Thu, 10 Dec 2026 01:29:53 +0000</pubDate>
+</item>
+<item>
+<title>谷歌开放企业AI智能体多模型生态，接入Claude与OpenAI重构办公入口竞争</title>
+<link>https://www.aibase.com/news/32811</link>
+<guid isPermaLink="true">https://www.aibase.com/news/32811</guid>
+<description>多模型接入能缓解锁定，但没给接口和价格，等文档落地再评估。（AIbase）</description>
+<category>行业动态</category>
+<pubDate>Thu, 10 Dec 2026 01:29:53 +0000</pubDate>
+</item>
+<item>
+<title>OpenAI“重度用户”正推高用水量与能源消耗 / OpenAI ‘Power Users’ Are Driving Up Water and Energy Use</title>
+<link>https://www.wired.com/story/openai-power-users-water-and-energy-use</link>
+<guid isPermaLink="true">https://www.wired.com/story/openai-power-users-water-and-energy-use</guid>
+<description>环保账最后会摊到 API 价格上，但这条本身没东西可动手。（Wired AI）</description>
+<category>值得关注</category>
+<pubDate>Wed, 09 Dec 2026 21:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Switch AI — 你的 AI Agent 现在成了 Slack 或 Teams 里的队友 / Switch AI — Your AI agents are now teammates in Slack or Teams</title>
+<link>https://www.producthunt.com/products/switch-11</link>
+<guid isPermaLink="true">https://www.producthunt.com/products/switch-11</guid>
+<description>想让 Agent 在 Slack 里接活可以试用，小团队产品，先拿一个频道试水别直接上生产。（Product Hunt）</description>
+<category>值得关注</category>
+<pubDate>Thu, 10 Dec 2026 01:31:29 +0000</pubDate>
+</item>
+<item>
+<title>连续两年登顶!ChatGPT领跑苹果2026年度榜单，AI入口之战白热化</title>
+<link>https://www.aibase.com/news/32806</link>
+<guid isPermaLink="true">https://www.aibase.com/news/32806</guid>
+<description>榜单排名不改变API或产品能力，对开发者没可操作信息。（AIbase）</description>
+<category>行业动态</category>
+<pubDate>Thu, 10 Dec 2026 01:29:53 +0000</pubDate>
+</item>
+<item>
+<title>XiaomingX/ai-money-maker-handbook — ai副业赚钱大集合，教你如何利用ai做一些副业项目，赚取更多额外收益。The Ultimate Guide to Making Money with AI Side Hustles: Learn how to leverage AI for some cool side gigs and rake in some extra cash. Check out the English version for more insights.</title>
+<link>https://github.com/XiaomingX/ai-money-maker-handbook</link>
+<guid isPermaLink="true">https://github.com/XiaomingX/ai-money-maker-handbook</guid>
+<description>副业教程合集，不是能落地的工具，翻两页就知道没料。（GitHub Trending）</description>
+<category>值得关注</category>
+<pubDate>Wed, 09 Dec 2026 12:52:40 +0000</pubDate>
+</item>
+</channel>
+</rss>

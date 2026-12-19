@@ -1,0 +1,5465 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "VivianAgent",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "healthResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/healthResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agents": {
+      "get": {
+        "operationId": "agents",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "agentsResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/agentsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools": {
+      "get": {
+        "operationId": "tools",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "toolsResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/toolsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/turns": {
+      "post": {
+        "operationId": "startTurn",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TurnStart"
+              }
+            }
+          }
+        },
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "startTurnResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/startTurnResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "latestTurn",
+        "parameters": [
+          {
+            "name": "note_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"
+            },
+            "in": "query"
+          },
+          {
+            "name": "idempotency_key",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+            },
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "latestTurnResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/latestTurnResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/turns/{id}": {
+      "get": {
+        "operationId": "turn",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "turnResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/turnResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/turns/{id}/cancel": {
+      "post": {
+        "operationId": "cancel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "cancelResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/cancelResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/approvals/{id}": {
+      "post": {
+        "operationId": "approve",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Approval"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "approveResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/approveResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events": {
+      "get": {
+        "operationId": "events",
+        "parameters": [
+          {
+            "name": "since",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "event stream",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/workspace": {
+      "get": {
+        "operationId": "workspace",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "workspaceResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/workspaceResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notes": {
+      "get": {
+        "operationId": "listNotes",
+        "x-workbench": true,
+        "parameters": [
+          {
+            "in": "query",
+            "name": "windows",
+            "schema": {
+              "type": "string"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "listNotesResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/listNotesResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createNote",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "createNoteResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/createNoteResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateNoteRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notes/{id}": {
+      "get": {
+        "operationId": "readNote",
+        "x-workbench": true,
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "maxLength": 160
+            }
+          },
+          {
+            "in": "query",
+            "name": "view",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "editor"
+              ]
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "readNoteResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/readNoteResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "patchNote",
+        "x-workbench": true,
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "maxLength": 160
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "patchNoteResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/patchNoteResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchNoteRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteNote",
+        "x-workbench": true,
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "maxLength": 160
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "deleteNoteResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/deleteNoteResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notes/{id}/duplicate": {
+      "post": {
+        "operationId": "duplicateNote",
+        "x-workbench": true,
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "maxLength": 160
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "duplicateNoteResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/duplicateNoteResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DuplicateNoteRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notes/{id}/assign": {
+      "post": {
+        "operationId": "assignNote",
+        "x-workbench": true,
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "maxLength": 160
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "assignNoteResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/assignNoteResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignNoteRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notes/{id}/outgoing": {
+      "get": {
+        "operationId": "outgoing",
+        "x-workbench": true,
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "maxLength": 160
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "outgoingResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/outgoingResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notes/{id}/model": {
+      "post": {
+        "operationId": "setNoteModel",
+        "x-workbench": true,
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "maxLength": 160
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "setNoteModelResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/setNoteModelResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetNoteModelRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notes/{id}/run": {
+      "post": {
+        "operationId": "runNote",
+        "x-workbench": true,
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "maxLength": 160
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "runNoteResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/runNoteResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunNoteRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/edges": {
+      "get": {
+        "operationId": "listEdges",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "listEdgesResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/listEdgesResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createEdge",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "createEdgeResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/createEdgeResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEdgeRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/edges/{id}": {
+      "patch": {
+        "operationId": "updateEdge",
+        "x-workbench": true,
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9-]+->[a-zA-Z0-9-]+$",
+              "maxLength": 160
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "updateEdgeResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/updateEdgeResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEdgeRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteEdge",
+        "x-workbench": true,
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9-]+->[a-zA-Z0-9-]+$",
+              "maxLength": 160
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "deleteEdgeResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/deleteEdgeResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/zones": {
+      "get": {
+        "operationId": "listZones",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "listZonesResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/listZonesResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createZone",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "createZoneResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/createZoneResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateZoneRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/zones/{id}": {
+      "patch": {
+        "operationId": "updateZone",
+        "x-workbench": true,
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "maxLength": 160
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "updateZoneResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/updateZoneResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateZoneRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/zones/{id}/members": {
+      "post": {
+        "operationId": "setMembers",
+        "x-workbench": true,
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "maxLength": 160
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "setMembersResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/setMembersResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetMembersRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/zones/{id}/workspace": {
+      "post": {
+        "operationId": "workspaceNode",
+        "x-workbench": true,
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "maxLength": 160
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "workspaceNodeResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/workspaceNodeResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkspaceNodeRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/capability/check": {
+      "post": {
+        "operationId": "checkCapability",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "checkCapabilityResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/checkCapabilityResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckCapabilityRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/capability/approve": {
+      "post": {
+        "operationId": "approveCapability",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "approveCapabilityResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/approveCapabilityResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveCapabilityRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/files": {
+      "get": {
+        "operationId": "files",
+        "x-workbench": true,
+        "parameters": [
+          {
+            "in": "query",
+            "name": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "filesResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/filesResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/files/content": {
+      "get": {
+        "operationId": "readFile",
+        "x-workbench": true,
+        "parameters": [
+          {
+            "in": "query",
+            "name": "path",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "readFileResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/readFileResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/files/folders": {
+      "post": {
+        "operationId": "createFolder",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "createFolderResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/createFolderResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFolderRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/areas/preview": {
+      "post": {
+        "operationId": "previewArea",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "previewAreaResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/previewAreaResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreviewAreaRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/areas/apply": {
+      "post": {
+        "operationId": "applyArea",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "applyAreaResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/applyAreaResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplyAreaRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/graph": {
+      "get": {
+        "operationId": "graph",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "graphResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/graphResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/graph/rebuild": {
+      "post": {
+        "operationId": "rebuildGraph",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "rebuildGraphResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/rebuildGraphResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RebuildGraphRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/flows": {
+      "get": {
+        "operationId": "listFlows",
+        "x-workbench": true,
+        "parameters": [
+          {
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "since",
+            "schema": {
+              "type": "string"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "listFlowsResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/listFlowsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/flows/deliveries": {
+      "get": {
+        "operationId": "deliveries",
+        "x-workbench": true,
+        "parameters": [
+          {
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "deliveriesResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/deliveriesResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/flows/{id}": {
+      "get": {
+        "operationId": "readFlow",
+        "x-workbench": true,
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+$",
+              "maxLength": 160
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "readFlowResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/readFlowResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/flows/plan": {
+      "post": {
+        "operationId": "planFlow",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "planFlowResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/planFlowResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanFlowRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/flows/run": {
+      "post": {
+        "operationId": "runFlow",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "runFlowResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/runFlowResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunFlowRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/flows/stop": {
+      "post": {
+        "operationId": "stopFlow",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "stopFlowResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/stopFlowResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StopFlowRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/activity": {
+      "get": {
+        "operationId": "activity",
+        "x-workbench": true,
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "type": "string",
+              "pattern": "^-?[0-9]{1,18}$"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "activityResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/activityResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ui/edge-visibility": {
+      "get": {
+        "operationId": "edgeVisibility",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "edgeVisibilityResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/edgeVisibilityResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "setEdgeVisibility",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "setEdgeVisibilityResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/setEdgeVisibilityResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetEdgeVisibilityRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ui/flow-layout": {
+      "get": {
+        "operationId": "flowLayout",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "flowLayoutResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/flowLayoutResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "saveLayout",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "saveLayoutResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/saveLayoutResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveLayoutRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ui/sidebars": {
+      "get": {
+        "operationId": "sidebars",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "sidebarsResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/sidebarsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "saveSidebars",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "saveSidebarsResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/saveSidebarsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveSidebarsRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/providers": {
+      "get": {
+        "operationId": "providers",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "providersResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/providersResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/usage": {
+      "get": {
+        "operationId": "usage",
+        "x-workbench": true,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "usageResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/usageResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orchestration": {
+      "post": {
+        "operationId": "orchestrate",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GraphCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "orchestrateResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/orchestrateResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "details": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "retryable"
+            ],
+            "additionalProperties": false
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok",
+          "error",
+          "request_id"
+        ],
+        "additionalProperties": false
+      },
+      "Health": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": [
+              "ready",
+              "degraded",
+              "unavailable"
+            ]
+          },
+          "product": {
+            "type": "string"
+          },
+          "host_online": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "product",
+          "host_online"
+        ],
+        "additionalProperties": false
+      },
+      "TurnStart": {
+        "type": "object",
+        "properties": {
+          "agent": {
+            "type": "string"
+          },
+          "note_id": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "confirm": {
+            "const": true
+          },
+          "idempotency_key": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "agent",
+          "note_id",
+          "prompt",
+          "confirm",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "Approval": {
+        "type": "object",
+        "properties": {
+          "turn_id": {
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "allow",
+              "deny"
+            ]
+          }
+        },
+        "required": [
+          "turn_id",
+          "decision"
+        ],
+        "additionalProperties": false
+      },
+      "Event": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "TurnStarted",
+              "TextDelta",
+              "ToolCallRequested",
+              "ApprovalRequested",
+              "ToolResult",
+              "AgentError",
+              "TurnFinished"
+            ]
+          },
+          "turn_id": {
+            "type": "string"
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "ts": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "event_id",
+          "type",
+          "turn_id",
+          "seq",
+          "ts",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "healthResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Health"
+          }
+        },
+        "required": [
+          "ok",
+          "request_id",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "agentsResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "agents": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "const": "runtime"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "transport": {
+                      "const": "chat-completions"
+                    },
+                    "cancel": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "kind",
+                    "label",
+                    "name",
+                    "cancel"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "agents"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "ok",
+          "request_id",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "toolsResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "tools": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "input_schema": {
+                      "type": "object"
+                    },
+                    "side_effect": {
+                      "type": "boolean"
+                    },
+                    "requires_approval": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "description",
+                    "input_schema",
+                    "side_effect",
+                    "requires_approval"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "tools"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "ok",
+          "request_id",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "startTurnResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Turn"
+          }
+        },
+        "required": [
+          "ok",
+          "request_id",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "turnResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Turn"
+          }
+        },
+        "required": [
+          "ok",
+          "request_id",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "cancelResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Turn"
+          }
+        },
+        "required": [
+          "ok",
+          "request_id",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "approveResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Turn"
+          }
+        },
+        "required": [
+          "ok",
+          "request_id",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "Turn": {
+        "type": "object",
+        "properties": {
+          "turn_id": {
+            "type": "string"
+          },
+          "agent": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "created",
+              "running",
+              "waiting",
+              "completed",
+              "cancelled",
+              "failed",
+              "interrupted"
+            ]
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "note_id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "pending": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "tool_call_id": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "fingerprint": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "tool_call_id",
+                  "description",
+                  "fingerprint"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "calls": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "cursor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "turn_id",
+          "agent",
+          "status",
+          "seq",
+          "note_id",
+          "text",
+          "pending",
+          "calls",
+          "cursor"
+        ],
+        "additionalProperties": false
+      },
+      "workspaceResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "count": {
+                "type": "integer"
+              },
+              "limit": {
+                "type": "integer"
+              },
+              "stopped": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "count",
+              "limit",
+              "stopped"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "listNotesResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "notes": {
+                    "type": "array"
+                  },
+                  "zones": {
+                    "type": "array"
+                  },
+                  "edges": {
+                    "type": "array"
+                  },
+                  "agents": {
+                    "type": "array"
+                  },
+                  "count": {
+                    "type": "integer"
+                  },
+                  "limit": {
+                    "type": "integer"
+                  }
+                },
+                "additionalProperties": true,
+                "required": [
+                  "notes",
+                  "zones",
+                  "edges",
+                  "agents",
+                  "count",
+                  "limit"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "notes": {
+                    "type": "array"
+                  },
+                  "missing": {
+                    "type": "array"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "notes",
+                  "missing"
+                ]
+              }
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "createNoteResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "note": {
+                "type": "object",
+                "properties": {
+                  "meta": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "id",
+                      "title"
+                    ]
+                  },
+                  "tabs": {
+                    "type": "object",
+                    "properties": {
+                      "task": {
+                        "type": "string"
+                      },
+                      "context": {
+                        "type": "string"
+                      },
+                      "log": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "task",
+                      "context",
+                      "log"
+                    ]
+                  },
+                  "plugins": {}
+                },
+                "additionalProperties": true,
+                "required": [
+                  "meta",
+                  "tabs",
+                  "plugins"
+                ]
+              },
+              "zones": {
+                "type": "array"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "note",
+              "zones"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "CreateNoteRequest": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "zone_id": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "layout": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "readNoteResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "note": {
+                "type": "object",
+                "properties": {
+                  "meta": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "id",
+                      "title"
+                    ]
+                  },
+                  "tabs": {
+                    "type": "object",
+                    "properties": {
+                      "task": {
+                        "type": "string"
+                      },
+                      "context": {
+                        "type": "string"
+                      },
+                      "log": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "task",
+                      "context",
+                      "log"
+                    ]
+                  },
+                  "plugins": {}
+                },
+                "additionalProperties": true,
+                "required": [
+                  "meta",
+                  "tabs",
+                  "plugins"
+                ]
+              },
+              "zone": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "note",
+              "zone"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "patchNoteResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "note": {
+                "type": "object",
+                "properties": {
+                  "meta": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "id",
+                      "title"
+                    ]
+                  },
+                  "tabs": {
+                    "type": "object",
+                    "properties": {
+                      "task": {
+                        "type": "string"
+                      },
+                      "context": {
+                        "type": "string"
+                      },
+                      "log": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "task",
+                      "context",
+                      "log"
+                    ]
+                  },
+                  "plugins": {}
+                },
+                "additionalProperties": true,
+                "required": [
+                  "meta",
+                  "tabs",
+                  "plugins"
+                ]
+              },
+              "zone": {
+                "type": "object"
+              },
+              "permission": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "note",
+              "zone",
+              "permission"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "PatchNoteRequest": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "zone_id": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "layout": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "task": {
+            "type": "string"
+          },
+          "context": {
+            "type": "string"
+          },
+          "append_log": {
+            "type": "string"
+          },
+          "base_text": {
+            "type": "string"
+          },
+          "folder": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "pinned": {
+            "type": "boolean"
+          },
+          "hidden": {
+            "type": "boolean"
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "hidden",
+              "pinned"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "deleteNoteResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "deleted": {
+                "type": "object"
+              },
+              "removed_edges": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "deleted",
+              "removed_edges"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "duplicateNoteResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "note": {
+                "type": "object",
+                "properties": {
+                  "meta": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "id",
+                      "title"
+                    ]
+                  },
+                  "tabs": {
+                    "type": "object",
+                    "properties": {
+                      "task": {
+                        "type": "string"
+                      },
+                      "context": {
+                        "type": "string"
+                      },
+                      "log": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "task",
+                      "context",
+                      "log"
+                    ]
+                  },
+                  "plugins": {}
+                },
+                "additionalProperties": true,
+                "required": [
+                  "meta",
+                  "tabs",
+                  "plugins"
+                ]
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "note"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "DuplicateNoteRequest": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "assignNoteResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "note": {
+                "type": "object"
+              },
+              "zones": {
+                "type": "array"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "note",
+              "zones"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "AssignNoteRequest": {
+        "type": "object",
+        "properties": {
+          "zone_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "zone_id"
+        ]
+      },
+      "outgoingResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "edges": {
+                "type": "array"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "edges"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "setNoteModelResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "note": {
+                "type": "object",
+                "properties": {
+                  "meta": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "id",
+                      "title"
+                    ]
+                  },
+                  "tabs": {
+                    "type": "object",
+                    "properties": {
+                      "task": {
+                        "type": "string"
+                      },
+                      "context": {
+                        "type": "string"
+                      },
+                      "log": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "task",
+                      "context",
+                      "log"
+                    ]
+                  },
+                  "plugins": {}
+                },
+                "additionalProperties": true,
+                "required": [
+                  "meta",
+                  "tabs",
+                  "plugins"
+                ]
+              },
+              "selection": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "note",
+              "selection"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "SetNoteModelRequest": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "provider",
+          "model"
+        ]
+      },
+      "runNoteResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "turn": {
+                "type": "object"
+              },
+              "run": {
+                "type": "object"
+              },
+              "note": {
+                "type": "object",
+                "properties": {
+                  "meta": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "id",
+                      "title"
+                    ]
+                  },
+                  "tabs": {
+                    "type": "object",
+                    "properties": {
+                      "task": {
+                        "type": "string"
+                      },
+                      "context": {
+                        "type": "string"
+                      },
+                      "log": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "task",
+                      "context",
+                      "log"
+                    ]
+                  },
+                  "plugins": {}
+                },
+                "additionalProperties": true,
+                "required": [
+                  "meta",
+                  "tabs",
+                  "plugins"
+                ]
+              },
+              "simulated": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "turn",
+              "run",
+              "note",
+              "simulated"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "RunNoteRequest": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string"
+          },
+          "runner": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "follow_auto": {
+            "type": "boolean"
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "listEdgesResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "edges": {
+                "type": "array"
+              },
+              "auto_cycles": {
+                "type": "array"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "edges",
+              "auto_cycles"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "createEdgeResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "edge": {
+                "type": "object"
+              },
+              "auto_cycles": {
+                "type": "array"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "edge",
+              "auto_cycles"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "CreateEdgeRequest": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "manual"
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "one",
+              "both"
+            ]
+          },
+          "fromSide": {
+            "type": "string",
+            "enum": [
+              "top",
+              "right",
+              "bottom",
+              "left",
+              ""
+            ]
+          },
+          "toSide": {
+            "type": "string",
+            "enum": [
+              "top",
+              "right",
+              "bottom",
+              "left",
+              ""
+            ]
+          },
+          "layer": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "pinned",
+              "hidden"
+            ]
+          },
+          "hidden": {
+            "type": "boolean"
+          },
+          "maxHops": {
+            "type": "integer"
+          },
+          "confirm_cycle": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to"
+        ]
+      },
+      "updateEdgeResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "edge": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "edge"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "UpdateEdgeRequest": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "manual"
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "one",
+              "both"
+            ]
+          },
+          "fromSide": {
+            "type": "string",
+            "enum": [
+              "top",
+              "right",
+              "bottom",
+              "left",
+              ""
+            ]
+          },
+          "toSide": {
+            "type": "string",
+            "enum": [
+              "top",
+              "right",
+              "bottom",
+              "left",
+              ""
+            ]
+          },
+          "layer": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "pinned",
+              "hidden"
+            ]
+          },
+          "hidden": {
+            "type": "boolean"
+          },
+          "maxHops": {
+            "type": "integer"
+          },
+          "confirm_cycle": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "deleteEdgeResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "removed": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "removed"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "listZonesResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "zones": {
+                "type": "array"
+              },
+              "ledger": {
+                "type": "array"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "zones",
+              "ledger"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "createZoneResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "zone": {
+                "type": "object"
+              },
+              "zones": {
+                "type": "array"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "zone",
+              "zones"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "CreateZoneRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "capability": {
+            "type": "string",
+            "enum": [
+              "readonly",
+              "workspace",
+              "machine",
+              "danger"
+            ]
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "color": {
+            "type": "string"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "updateZoneResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "zone": {
+                "type": "object"
+              },
+              "zones": {
+                "type": "array"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "zone",
+              "zones"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "UpdateZoneRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "capability": {
+            "type": "string",
+            "enum": [
+              "readonly",
+              "workspace",
+              "machine",
+              "danger"
+            ]
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "color": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "setMembersResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "zone": {
+                "type": "object"
+              },
+              "zones": {
+                "type": "array"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "zone",
+              "zones"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "SetMembersRequest": {
+        "type": "object",
+        "properties": {
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "members"
+        ]
+      },
+      "workspaceNodeResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "note": {
+                "type": "object",
+                "properties": {
+                  "meta": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "id",
+                      "title"
+                    ]
+                  },
+                  "tabs": {
+                    "type": "object",
+                    "properties": {
+                      "task": {
+                        "type": "string"
+                      },
+                      "context": {
+                        "type": "string"
+                      },
+                      "log": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "task",
+                      "context",
+                      "log"
+                    ]
+                  },
+                  "plugins": {}
+                },
+                "additionalProperties": true,
+                "required": [
+                  "meta",
+                  "tabs",
+                  "plugins"
+                ]
+              },
+              "edges": {
+                "type": "array"
+              },
+              "zone": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "note",
+              "edges",
+              "zone"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "WorkspaceNodeRequest": {
+        "type": "object",
+        "properties": {
+          "folder": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "folder"
+        ]
+      },
+      "checkCapabilityResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "permission": {
+                "type": "object"
+              },
+              "zone": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "permission",
+              "zone"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "CheckCapabilityRequest": {
+        "type": "object",
+        "properties": {
+          "note_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "action": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "note_id"
+        ]
+      },
+      "approveCapabilityResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "approval": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "approval"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "ApproveCapabilityRequest": {
+        "type": "object",
+        "properties": {
+          "zone_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "action": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "zone_id",
+          "action"
+        ]
+      },
+      "filesResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "parent": {
+                "type": "string"
+              },
+              "entries": {
+                "type": "array"
+              },
+              "roots": {
+                "type": "array"
+              },
+              "truncated": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "path",
+              "parent",
+              "entries",
+              "roots",
+              "truncated"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "readFileResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "ext": {
+                "type": "string"
+              },
+              "bytes": {
+                "type": "integer"
+              },
+              "truncated": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "path",
+              "text",
+              "ext",
+              "bytes",
+              "truncated"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "createFolderResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "path"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "CreateFolderRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "parent": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ]
+      },
+      "previewAreaResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "token": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "token",
+              "name",
+              "count"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "PreviewAreaRequest": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "import_default": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ids",
+          "name"
+        ]
+      },
+      "applyAreaResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "backup": {
+                "type": "string"
+              },
+              "token": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "backup",
+              "token",
+              "name"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "ApplyAreaRequest": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "import_default": {
+            "type": "boolean"
+          },
+          "confirm": {
+            "type": "boolean"
+          },
+          "token": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ids",
+          "name",
+          "token",
+          "confirm"
+        ]
+      },
+      "graphResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "graph": {
+                "type": "object"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "graph",
+              "source"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "rebuildGraphResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "graph": {
+                "type": "object"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "graph",
+              "source"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "RebuildGraphRequest": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "listFlowsResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "runs": {
+                "type": "array"
+              },
+              "state": {
+                "type": "object"
+              },
+              "totals": {
+                "type": "object"
+              },
+              "max_hops": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "runs",
+              "state",
+              "totals",
+              "max_hops"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "deliveriesResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "deliveries": {
+                "type": "array"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "deliveries"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "readFlowResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "run": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "run"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "planFlowResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "plan": {
+                "type": "object"
+              },
+              "stopped": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "plan",
+              "stopped"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "PlanFlowRequest": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "max_hops": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "start"
+        ]
+      },
+      "runFlowResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "run": {
+                "type": "object"
+              },
+              "totals": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "run",
+              "totals"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "RunFlowRequest": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "max_hops": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "runner": {
+            "type": "string"
+          },
+          "confirm": {
+            "type": "boolean"
+          },
+          "confirm_cycle": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "start",
+          "runner"
+        ]
+      },
+      "stopFlowResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "state"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "StopFlowRequest": {
+        "type": "object",
+        "properties": {
+          "stopped": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "stopped"
+        ]
+      },
+      "activityResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "seq": {
+                "type": "integer"
+              },
+              "events": {
+                "type": "array"
+              },
+              "reset": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "seq",
+              "events",
+              "reset"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "edgeVisibilityResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "visible": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "visible"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "setEdgeVisibilityResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "visible": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "visible"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "SetEdgeVisibilityRequest": {
+        "type": "object",
+        "properties": {
+          "visible": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "visible"
+        ]
+      },
+      "flowLayoutResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "nodes": {
+                    "type": "object"
+                  },
+                  "view": {
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "nodes",
+                  "view"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "error": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "error"
+                ]
+              }
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "saveLayoutResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "nodes": {
+                "type": "object"
+              },
+              "view": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "nodes",
+              "view"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "SaveLayoutRequest": {
+        "type": "object",
+        "properties": {
+          "nodes": {
+            "type": "object"
+          },
+          "view": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "nodes",
+          "view"
+        ]
+      },
+      "sidebarsResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "settings": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "settings"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "saveSidebarsResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "settings": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "settings"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "SaveSidebarsRequest": {
+        "type": "object",
+        "description": "Send a layout update or one section operation. Read settings.sections for stable id and name pairs.",
+        "properties": {
+          "hidePage": {
+            "type": "string",
+            "enum": ["evolution", "plan", "explore", "plugins", "interaction"]
+          },
+          "showPage": {
+            "type": "string",
+            "enum": ["evolution", "plan", "explore", "plugins", "interaction"]
+          },
+          "addSection": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "removeSection": {
+            "type": "string",
+            "pattern": "^section-[a-f0-9]{32}$"
+          },
+          "leftClosed": {
+            "type": "boolean"
+          },
+          "rightClosed": {
+            "type": "boolean"
+          },
+          "tree": {
+            "type": "integer"
+          },
+          "rail": {
+            "type": "integer"
+          },
+          "right": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      },
+      "providersResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "providers": {
+                "type": "array"
+              },
+              "default": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "providers",
+              "default"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "usageResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "turns": {
+                "type": "integer"
+              },
+              "steps": {
+                "type": "integer"
+              },
+              "host_ok": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "turns",
+              "steps",
+              "host_ok"
+            ]
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "data",
+          "request_id"
+        ]
+      },
+      "latestTurnResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "turn": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/Turn"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "turn"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "ok",
+          "request_id",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "GraphCommand": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "enum": [
+                  "load",
+                  "status"
+                ]
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "save"
+              },
+              "plan": {
+                "type": "object",
+                "properties": {
+                  "entry": {
+                    "type": "string",
+                    "maxLength": 128
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8
+                  },
+                  "steps": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "maxProperties": 64,
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "agent": {
+                          "type": "string",
+                          "maxLength": 128
+                        },
+                        "next": {
+                          "type": "string",
+                          "maxLength": 128
+                        },
+                        "match": {
+                          "type": "string",
+                          "maxLength": 128
+                        },
+                        "contains": {
+                          "type": "string",
+                          "maxLength": 120
+                        },
+                        "review": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "agent",
+                        "next",
+                        "match",
+                        "contains",
+                        "review"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "entry",
+                  "limit",
+                  "steps"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "action",
+              "plan"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "start"
+              },
+              "plan": {
+                "type": "object",
+                "properties": {
+                  "entry": {
+                    "type": "string",
+                    "maxLength": 128
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8
+                  },
+                  "steps": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "maxProperties": 64,
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "agent": {
+                          "type": "string",
+                          "maxLength": 128
+                        },
+                        "next": {
+                          "type": "string",
+                          "maxLength": 128
+                        },
+                        "match": {
+                          "type": "string",
+                          "maxLength": 128
+                        },
+                        "contains": {
+                          "type": "string",
+                          "maxLength": 120
+                        },
+                        "review": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "agent",
+                        "next",
+                        "match",
+                        "contains",
+                        "review"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "entry",
+                  "limit",
+                  "steps"
+                ],
+                "additionalProperties": false
+              },
+              "request": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              "cycle": {
+                "type": "boolean"
+              },
+              "confirm": {
+                "const": true
+              }
+            },
+            "required": [
+              "action",
+              "plan",
+              "request",
+              "cycle",
+              "confirm"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "decide"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              "token": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              "allow": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "action",
+              "id",
+              "token",
+              "allow"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "cancel"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              }
+            },
+            "required": [
+              "action",
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "GraphPlan": {
+        "type": "object",
+        "properties": {
+          "entry": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "steps": {
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 64,
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "agent": {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                "next": {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                "match": {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                "contains": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "review": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "agent",
+                "next",
+                "match",
+                "contains",
+                "review"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "entry",
+          "limit",
+          "steps"
+        ],
+        "additionalProperties": false
+      },
+      "GraphRun": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "running",
+              "stopped",
+              "completed",
+              "failed",
+              "waiting"
+            ]
+          },
+          "current": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "plan": {
+            "$ref": "#/components/schemas/GraphPlan"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "note": {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                "target": {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                "matched": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "note",
+                "target",
+                "matched"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "pending": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "output": {
+            "type": "string",
+            "maxLength": 64000
+          }
+        },
+        "required": [
+          "id",
+          "active",
+          "status",
+          "current",
+          "plan",
+          "history",
+          "pending",
+          "message",
+          "output"
+        ],
+        "additionalProperties": false
+      },
+      "orchestrateResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "request_id": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "data": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+              "saved": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/GraphPlan"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "run": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/GraphRun"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "ok",
+          "request_id",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "x-errors": {
+    "INVALID_ARGUMENT": 400,
+    "INVALID_JSON": 400,
+    "SESSION_INVALID": 401,
+    "PERMISSION_DENIED": 403,
+    "APPROVAL_REQUIRED": 403,
+    "NOTE_NOT_FOUND": 404,
+    "AGENT_NOT_FOUND": 404,
+    "NOT_FOUND": 404,
+    "NOTE_CONFLICT": 409,
+    "EDGE_DUPLICATE": 409,
+    "FLOW_CYCLE": 409,
+    "REQUEST_CONFLICT": 409,
+    "TURN_ALREADY_FINISHED": 409,
+    "EVENT_CURSOR_EXPIRED": 410,
+    "SCHEMA_VALIDATION_FAILED": 422,
+    "AGENT_UNAVAILABLE": 503,
+    "AGENT_TIMEOUT": 504,
+    "STORAGE_ERROR": 500,
+    "INTERNAL_ERROR": 500,
+    "FLOW_REFUSED": 409
+  }
+}

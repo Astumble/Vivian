@@ -1,0 +1,132 @@
+# vivian-agent 工作区根的 git 仓库：只跟踪我们自己的产出。
+# 上游 Raven 副本有自己的仓库（raven/.git），这里整目录忽略，避免嵌套仓库。
+raven/
+
+# 版本档案层的存储（运行时状态，可重建；不进版本控制）
+.fusion-store/
+
+# 运行时/测试临时目录
+.m2-tmp/
+.m2-run/
+.m25-run/
+.m3-tmp/
+.run-tmp/
+.dsh-mount-home/
+
+# 已作废的 DSH 路线产物（M2.5，仅供参考）
+plugins/
+evolve-target/
+
+# 子 agent 的侦察草稿（非交付物）
+docs/_m3-scratch/
+
+# Python 垃圾
+__pycache__/
+*.py[cod]
+.pytest_cache/
+_archive-dsh/
+pytest-of-*/
+.vscode/
+
+# M4 runtime artifacts (discovery output, merged configs, experiment homes)
+.m4/
+
+# M5 skill store (staged/active/approvals are runtime state)
+.fusion-skills/
+
+# Edge --app profile: browser state, never commit
+.m6-edge-profile/
+.m6-tmp/
+# M7 workbench store（nodes/ 下的 md 是工作区运行状态；graph.json 可重建）
+.fusion-workbench/
+
+# M7 本地验证临时目录（pytest TEMP、CDP 日志、一次性脚本）
+.test-tmp/
+
+# M7 浏览器截图尝试留下的 Edge profile
+.m7-edge-profile/
+dist/
+build/
+.m8-copy/
+.m8-desktop/
+.m8-chrome-profile/
+.m8-edge-profile/
+# M9 PySide6 外壳的运行产物（启动日志 / ready marker / 抓图输出），不进版本控制
+native_app/.runtime/
+.m9-tmp/
+.m10-tmp/
+.m10-verify*/
+.m11-tmp/
+.m12-tmp/
+.m13-tmp/
+data-gym-cache/
+.m45-tmp/
+.m4-verify-tmp/
+.m5-verify/
+
+# 上轮沙箱写入探针残留：本机文件沙箱禁止删除既有文件（Access denied），只能忽略
+docs/_screenshots/.write-probe
+docs/_screenshots/byte-probe.bin
+
+# 发布归档、独立环境及本地回滚材料
+/.venv/
+/.handoff-tmp/
+/*Agent-M*_*/
+/*Agent-归档回溯_*/
+/desktop_ui/RhineLabUI/node_modules/
+/.coverage*
+/.mypy_cache/
+/.ruff_cache/
+/.fusion-dev/
+
+# 本地用户数据和开发者配置不进入远程仓库
+/UserData/
+/workspaces/
+/new_project/
+/agent_workspace/
+/agent_workspaces/
+/Workspace/
+/.m11-verify/
+/.m12-verify/
+.env
+.env.*
+!.env.example
+/fusion.toml
+*.pfx
+*.key
+*.pem
+*.sqlite3*
+.desktop.lock
+
+# GitHub 发布边界。忽略项不清除已被跟踪的旧文件。
+.github-local/
+.fusion-dev/
+.fusion-workbench/
+agent_workspace/
+agent_workspaces/
+raven-home/
+node_modules/
+__pycache__/
+**/.venv/
+**/.runtime/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.log
+*.p12
+*.kdbx
+credentials.json
+secrets.json
+id_ed25519
+id_rsa
+*.zip
+*.7z
+*.rar
+/screenshots/
+/docs/_screenshots/
+/docs/*-evidence/
+/docs/planning/
+/docs/handoff/*
+!/docs/handoff/UI操作与快捷键.md
+!/docs/handoff/Agent使用说明.md

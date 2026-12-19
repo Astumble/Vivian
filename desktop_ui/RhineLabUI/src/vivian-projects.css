@@ -1,0 +1,27 @@
+.vivian-desktop .archive-hint {
+  inset: 174px 60px auto auto;
+  color: #58564e;
+  font-size: 17px;
+}
+#stage.vivian-desktop .column-navigation,
+.vivian-desktop [data-action="saved"],
+.vivian-desktop [data-action="reset-mode"][hidden] { display: none; }
+.vivian-desktop #project-gate:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: #e8e5e1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+}
+#project-gate .loading-mark { width: 220px; margin-bottom: 40px; }
+#project-gate button {
+  border: 1px solid currentColor;
+  padding: 12px 28px;
+  font: inherit;
+  font-size: 22px;
+}
+#project-gate small { color: #66645b; }
+.vivian-desktop .metadata dd { overflow-wrap: anywhere; }

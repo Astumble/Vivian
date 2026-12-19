@@ -1,0 +1,13 @@
+{
+  "api": 1,
+  "id": "focus",
+  "version": "1.0.0",
+  "name": "专注",
+  "accent": "#415298",
+  "widgets": [
+    "timer",
+    "counter",
+    "new-note"
+  ],
+  "minutes": 25
+}

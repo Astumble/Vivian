@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VivianAgent 工作台</title>
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/workspace.css">
+</head>
+<body>
+<div id="stale-banner" class="stale hidden" role="status">
+  <span id="stale-text"></span>
+  <button id="stale-dismiss" class="btn" title="本次会话不再提示（代码再变会重新提示）">知道了</button>
+</div>
+<nav id="rail" aria-label="主导航">
+  <div class="brand" title="VivianAgent">V<span>↗</span></div>
+  <div id="rail-views">
+  <button data-view="notes" title="笔记：文件树 + md 编辑 + 对话">笔记</button>
+  <button data-view="flow">流程图</button>
+  <button data-view="versions" title="版本档案">版本</button>
+  <button data-view="skills" title="skill 审批">技能</button>
+  <button data-view="evolution" title="自进化候选">进化</button>
+  <button data-view="plan" title="依赖图（只读）">计划</button>
+  <button data-view="explore">探索</button>
+  <button data-view="interaction" title="鲸语 Live2D 工作台">交互</button>
+  <button data-view="plugins" hidden>插件</button>
+  </div>
+  <div class="rail-actions" role="group" aria-label="分区管理">
+    <button id="section-add" type="button" aria-label="添加页面" title="添加页面或恢复组件" disabled>+</button>
+    <button id="section-remove" type="button" aria-label="移除页面" title="移除页面" disabled>−</button>
+  </div>
+</nav>
+<dialog id="section-dialog" class="project-folder-dialog" aria-labelledby="section-heading">
+  <form>
+    <strong id="section-heading">新建分区</strong>
+    <select id="section-source" aria-label="选择页面类型"></select>
+    <input id="section-name" maxlength="24" aria-label="分区名称" placeholder="分区名称" autocomplete="off">
+    <select id="section-choice" aria-label="要删除的分区" hidden></select>
+    <span id="section-error" role="alert" hidden></span>
+    <div class="row end">
+      <button type="button" class="btn" id="section-cancel">取消</button>
+      <button class="btn primary" id="section-submit">创建</button>
+    </div>
+  </form>
+</dialog>
+<div class="pane-divider" data-size-pane="rail" role="separator" tabindex="0"
+     aria-orientation="vertical" aria-controls="rail" aria-label="调整主导航宽度"></div>
+
+<div id="main">
+  <header id="top">
+    <button id="left-toggle" type="button" class="btn sidebar-toggle" title="显示或收起左栏（Ctrl+B）"
+            aria-label="显示或收起左栏" aria-controls="rail tree-pane" aria-expanded="true"
+            aria-keyshortcuts="Control+B"><i aria-hidden="true"></i></button>
+    <h1 id="view-title">笔记</h1>
+    <span id="view-sub" class="muted"></span>
+    <span class="spacer"></span>
+    <button id="model-settings" class="btn" type="button" hidden>模型设置</button>
+    <button id="btn-command" class="btn" title="命令面板（Ctrl+K）"><span class="kbd">Ctrl+K</span> 命令</button>
+    <button id="btn-new" class="btn primary" title="新建笔记（Ctrl+N）">+ 新建笔记</button>
+    <button id="btn-edge-visibility" class="btn" title="显示/隐藏桌面笔记之间的连线（状态持久化到 ui-state.json）">连线：显示中</button>
+    <button id="btn-refresh" class="btn" title="刷新项目文件树与笔记（F5）">刷新</button>
+    <button id="relation-toggle" class="btn sidebar-toggle" title="显示或收起关系与记录（Ctrl+Shift+B）"
+            aria-label="显示或收起右栏" aria-controls="relation-pane" aria-expanded="true"
+            aria-keyshortcuts="Control+Shift+B"><i aria-hidden="true"></i></button>
+    <span id="host-state" class="state">连接中…</span>
+  </header>
+
+  <div id="body">
+    <!-- ================= 笔记（文件树 + md 编辑 + 对话） ================= -->
+    <section id="view-notes" class="view on">
+      <aside id="tree-pane">
+        <div class="pane-head">
+          <input id="tree-search" placeholder="搜索文件 / 笔记…" aria-label="搜索项目文件与笔记">
+          <button id="tree-new" class="btn primary mini" title="新建笔记">+</button>
+        </div>
+        <div id="tree-scroll">
+          <section class="tree-section">
+            <div class="tree-section-head"><span>我的笔记</span></div>
+            <div id="tree-list" class="tree"></div>
+          </section>
+          <section class="tree-section">
+            <div class="tree-section-head">
+              <span>项目文件</span>
+              <button id="project-folder-new" type="button" class="btn mini" title="新建项目文件夹" aria-label="新建项目文件夹">＋</button>
+              <select id="file-root" class="mini" title="切换工作区目录"></select>
+            </div>
+            <div id="file-tree" class="tree"></div>
+          </section>
+
+        </div>
+      </aside>
+      <div class="pane-divider" data-size-pane="tree" role="separator" tabindex="0"
+           aria-orientation="vertical" aria-controls="tree-pane" aria-label="调整笔记栏宽度"></div>
+      <div id="editor-pane">
+        <div id="editor-empty" class="empty-wrap">
+          <div class="empty">
+            <b>从一篇笔记开始</b>
+            <div class="muted">选择左侧笔记，或新建一篇来写任务、提问并连接下游。</div>
+          </div>
+        </div>
+        <div id="editor-main">
+          <div class="editor-head">
+            <input id="note-title" class="title-input" aria-label="笔记标题">
+            <span id="editor-id" class="mono muted"></span>
+            <span id="editor-caps" class="muted"></span>
+            <span class="spacer"></span>
+            <button id="open-floating" class="btn" hidden title="在桌面打开独立笔记窗口">浮窗打开</button>
+            <button id="editor-save" class="btn">保存</button>
+            <button id="editor-refresh" class="btn" title="从磁盘重新读取（外部改动会显示行内 diff）">刷新</button>
+            <button id="editor-delete" class="btn danger">删除</button>
+          </div>
+          <div class="note-toolbar">
+            <div id="editor-tabs" class="tabs"></div>
+            <details class="note-settings"><summary>设置</summary>
+              <div class="editor-meta">
+            <label>方框 <select id="note-zone" class="mini"></select></label>
+            <label>显隐 <select id="note-visibility" class="mini"><option value="normal">普通</option><option value="pinned">置顶</option><option value="hidden">隐藏</option></select></label>
+            <label>模型 <select id="note-model" class="mini" title="每笔记独立模型：空 = 跟随全局；切换后下一条对话生效"></select></label>
+              </div>
+            </details>
+          </div>
+          <span id="editor-status" class="muted" role="status"></span>
+          <div id="editor-body">
+            <textarea id="md-editor" aria-label="笔记正文" spellcheck="false"></textarea>
+            <div id="chat-panel">
+              <div id="chat-messages"></div>
+              <div class="chat-compose">
+                <input id="chat-input" placeholder="输入消息…" aria-label="对话消息">
+                <select id="chat-runner" class="mini" aria-label="执行智能体">
+                  <option value="host">真实宿主</option>
+                  <option value="stub" selected>离线演练</option>
+                </select>
+                <label class="auto-label"><input id="chat-auto" type="checkbox" checked>自动流转下游</label>
+                <button id="chat-send" class="btn primary">发送</button>
+              </div>
+              <div id="chat-hint-row" class="muted">
+                <span id="chat-hint" role="status"></span>
+                <button id="chat-downstream" class="downstream" type="button" title="自动流转只在 auto 箭头上生效"></button>
+              </div>
+            </div>
+          </div>
+          <div id="inline-diff">
+            <div class="diff-head"><span id="diff-summary" class="muted"></span><span class="spacer"></span><button id="diff-close" class="icon" title="关闭 diff">×</button></div>
+            <div id="diff-body"></div>
+          </div>
+        </div>
+        <div id="file-preview">
+          <div class="editor-head">
+            <span id="file-preview-path" class="mono"></span>
+            <span id="file-preview-meta" class="muted"></span>
+            <span class="spacer"></span>
+            <button id="file-preview-refresh" class="btn">刷新</button>
+          </div>
+          <pre id="file-preview-body"></pre>
+          <div class="preview-hint">
+            <span class="muted">项目文件只读、未绑定会话；需要对话请手动新建笔记。</span>
+            <button id="file-preview-new-note" class="btn primary">以此文件新建笔记</button>
+          </div>
+        </div>
+      </div>
+      <div class="pane-divider" data-size-pane="right" role="separator" tabindex="0"
+           aria-orientation="vertical" aria-controls="relation-pane" aria-label="调整关系与记录宽度"></div>
+      <aside id="relation-pane" aria-label="关系与执行记录">
+        <h2>笔记关系</h2>
+        <div id="relation-list"></div>
+        <div class="link-form"><select id="relation-target" aria-label="选择下游笔记"></select><button class="btn" id="relation-connect" disabled>连接</button></div>
+        <div class="run-heading"><h2>执行记录</h2><button class="btn mini" id="flow-stop">全局急停</button></div>
+        <div id="execution-list"></div>
+      </aside>
+    </section>
+
+    <section id="view-flow" class="view" aria-label="笔记流程图">
+      <div class="flow-header">
+        <label>定位 <select id="flow-note" aria-label="定位笔记"></select></label>
+        <button class="btn" id="flow-open">打开笔记</button>
+        <span class="spacer"></span>
+        <span class="muted flow-hints">靠近边缘拖 ＋ 连线　·　空白框选　·　空格平移　·　Ctrl + 滚轮缩放</span>
+        <button class="btn" id="graph-toggle" aria-controls="graph-panel" aria-expanded="false">编排</button>
+        <button class="btn" id="flow-fit">适应画布</button>
+      </div>
+      <div id="graph-layout">
+      <div id="flow-viewport" tabindex="0" role="region" aria-label="笔记画布">
+        <div id="flow-stage">
+          <div id="flow-group" hidden></div>
+          <svg width="1" height="1" aria-hidden="true" id="flow-lines"></svg>
+        </div>
+        <div id="flow-marquee" hidden></div>
+        <div id="flow-tools" role="toolbar" aria-label="选择操作" hidden></div>
+        <div id="flow-empty" hidden>新建笔记后，在这里拖动、框选和整理工作区。</div>
+        <div id="flow-zoom">
+          <button id="flow-minus" title="缩小画布">−</button>
+          <button id="flow-percent" title="恢复画布至 100%">100%</button>
+          <button id="flow-plus" title="放大画布">+</button>
+        </div>
+        <div id="flow-legend"><i></i>自动 <i></i>手动</div>
+      </div>
+      <aside id="graph-panel" hidden aria-label="LangGraph 编排">
+        <div class="row"><strong>流程编排</strong><span class="spacer"></span><span class="muted">LangGraph</span></div>
+        <div id="graph-message" role="status"></div>
+        <fieldset id="graph-fields">
+          <label>入口笔记<select id="graph-start"></select></label>
+          <label>最多执行几步<input id="graph-limit" type="number" min="1" max="8" value="8"></label>
+          <div class="graph-divider"></div>
+          <label>配置节点<select id="graph-node"></select></label>
+          <label>执行方式<select id="graph-agent"></select></label>
+          <label class="graph-review"><input type="checkbox" id="graph-review">执行前由我确认</label>
+          <label>默认下一步<select id="graph-next"></select></label>
+          <label>若输出包含<input id="graph-condition" placeholder="选填，按原文匹配" maxlength="120"></label>
+          <label>则改走<select id="graph-match"></select></label>
+          <div class="muted">只能选择已有连线指向的笔记。选择卡片可编辑该步。</div>
+        </fieldset>
+        <div id="graph-preview"></div>
+        <div id="graph-actions" class="row">
+          <button id="graph-save" class="btn">保存配置</button>
+          <button id="graph-run" class="btn primary">运行</button>
+          <button id="graph-cancel" class="btn danger" hidden>停止本次</button>
+        </div>
+        <div id="graph-live"></div>
+        <div id="graph-history"></div>
+        <details id="graph-output" hidden><summary>最近输出</summary><pre></pre></details>
+      </aside>
+      </div>
+    </section>
+
+    <!-- ================= 版本 ================= -->
+    <section id="view-versions" class="view">
+      <div class="toolbar"><span id="versions-current" class="mono muted">current: —</span><span class="spacer"></span><button id="versions-refresh" class="btn">刷新</button></div>
+      <div id="versions-body" class="panel-body"></div>
+    </section>
+
+    <!-- ================= 技能 ================= -->
+    <section id="view-skills" class="view">
+      <div class="toolbar"><span id="skills-hash" class="mono muted">active —</span><span class="spacer"></span><button id="skills-refresh" class="btn">刷新</button></div>
+      <div id="skills-body" class="panel-body"></div>
+    </section>
+
+    <!-- ================= 进化 ================= -->
+    <section id="view-evolution" class="view">
+      <div class="toolbar"><button id="evolution-run" class="btn primary">跑一轮发现</button><span id="evolution-budget" class="mono muted"></span></div>
+      <div id="evolution-body" class="panel-body"></div>
+    </section>
+
+    <!-- ================= 计划（只读图） ================= -->
+    <section id="view-plan" class="view">
+      <div class="toolbar"><span id="plan-stats" class="mono muted">节点 0 · 边 0</span><span class="spacer"></span><button id="plan-refresh" class="btn">刷新</button></div>
+      <canvas id="plan-canvas" width="1200" height="420"></canvas>
+    </section>
+    <section id="view-interaction" class="view" aria-label="交互"></section>
+    <section id="view-plugins" class="view" aria-label="插件"></section>
+    <section id="view-explore" class="view" aria-label="探索">
+      <iframe id="radar-frame" title="AI News Radar · 探索"
+              sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+    </section>
+  </div>
+
+  <footer id="statusbar" title="DSH 形态三段状态栏：真实来源 = 宿主 /health + RAVEN_HOME/telemetry">
+    <span class="seg" id="sb-run">轮次 — · 步数 — · tok/s —</span>
+    <span class="seg" id="sb-token">累计 token — · 缓存命中率 —</span>
+    <span class="seg" id="sb-ctx">上下文占比 —</span>
+    <span class="spacer"></span>
+    <span class="seg">本地工作区</span>
+  </footer>
+</div>
+
+<!-- 命令面板 -->
+<div id="palette" class="overlay">
+  <div class="pal">
+    <input id="palette-input" placeholder="输入命令…（↑↓ 选择，Enter 执行，Esc 关闭）" aria-label="命令面板">
+    <ul id="palette-list"></ul>
+  </div>
+</div>
+
+<!-- 新建笔记对话框：Ctrl+N / 顶部 + / 树面板 + 共用 -->
+<div id="modal" class="overlay">
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="新建笔记">
+    <h3>新建笔记</h3>
+    <p class="muted">笔记和对话保存在当前工作区。</p>
+    <label class="field">标题<input id="new-title" placeholder="例如：A 笔记 · 调研"></label>
+    <label class="field">所属方框<select id="new-zone"></select></label>
+    <div class="row end">
+      <button id="new-cancel" class="btn">取消</button>
+      <button id="new-ok" class="btn primary">创建（Enter）</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" class="toast"></div>
+
+<script type="module" src="/app/main.js"></script>
+</body>
+</html>

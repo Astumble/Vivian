@@ -1,0 +1,14 @@
+repos:
+  - repo: local
+    hooks:
+      - id: vivian-staged-privacy
+        name: VivianAgent staged privacy
+        language: system
+        entry: .venv/Scripts/python.exe -B scripts/privacy.py --staged
+        pass_filenames: false
+        always_run: true
+      - id: vivian-checks
+        name: VivianAgent local checks
+        language: system
+        entry: pwsh -NoProfile -File scripts/ci.ps1 -ChecksOnly
+        pass_filenames: false
