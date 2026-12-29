@@ -1,5 +1,9 @@
 # 贡献约定
 
+Windows 0.8.1 请先读[主程序构建说明](windows/Vivian_0.8.1_20261229_win/README.md)、[测试台说明](windows/VivianInspector_0.1.0_20261229_win/README.md) 和 [GitHub 版本管理和上传规范](GitHub版本管理和上传规范.md)。使用独立分支提交，保留两个组件的相对位置。请说明改动范围、已运行的测试和依赖条件，避免附带个人数据或模型文件。
+
+## 早期开发树的贡献约定
+
 先读 本机仓库约定（如有 AGENTS.md）、[编码规范](docs/CODE-STANDARD.md) 和 [分层约定](docs/engineering/CONVENTIONS.md)。一个批次最多 8 个文件，纯移动另列映射。Python 文件至多 400 行，函数至多 60 行。一次只解决一个边界问题。
 
 | 变更 | 先看 | 先跑 |

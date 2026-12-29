@@ -1,43 +1,34 @@
 # Vivian 0.8.1 · Windows
 
-[主程序源码与构建步骤](windows/Vivian_0.8.1_20261229_win/README.md) · [VivianInspector 0.1.0 测试台](windows/VivianInspector_0.1.0_20261229_win/README.md)
+Vivian 把笔记、对话、记忆检索和工作流放在同一个桌面工作台里。配套的 VivianInspector 可以对比两个版本的文件，也可以运行本地特化模型并查看本轮计算。
 
-当前 Windows 源码位于 `windows/` 下。请保留两个子目录的相对位置，按主程序目录里的说明准备依赖和外部模型。仓库原有开发树和说明保留在下方，适用于早期版本。
+**[下载 0.8.1 源码](https://github.com/Astumble/Vivian/releases/tag/v0.8.1)** · [主程序构建说明](windows/Vivian_0.8.1_20261229_win/README.md) · [测试台使用说明](windows/VivianInspector_0.1.0_20261229_win/README.md) · [版本记录](CHANGELOG.md)
 
----
+> 本版提供 Windows x64 源码，需要本机构建。下载中不含现成的安装程序、用户数据、模型权重或已安装的依赖。
 
-# VivianAgent · M13.23
+## 从这里开始
 
-这是开发源码。每版程序、启动器与手册独立存放。个人工作区、模型凭据和本机回滚材料不随源码发布。
+1. 在发行页下载 `Vivian_0.8.1_20261229_win-source.zip` 和对应的 `.sha256` 文件，核对校验值并解压。也可以直接克隆本仓库。
+2. 打开 [windows](windows/) 目录。保留下表两个子目录的名称和相邻位置，便于测试台找到主程序环境。
+3. 按主程序说明准备 Python 3.14.7、uv、npm、PowerShell 7 和本地模型。构建完成后，在主程序目录运行 `Vivian.cmd` 查看启动信息，或打开生成的 `Vivian.exe`。
 
-Windows 本地笔记、流程图与智能体工作台。第一次体验可在空白工作区里新建一篇笔记，切到「对话」，选择「离线助手 · 审批演练」。批准后会显示输入长度，拒绝后也能收到回复。无需配置模型。
+| 要完成的事 | 从哪里进入 |
+| --- | --- |
+| 编辑笔记、发起对话、检索本机记忆 | [Vivian 0.8.1](windows/Vivian_0.8.1_20261229_win/) |
+| 比较项目文件、打开模型观察台 | [VivianInspector 0.1.0](windows/VivianInspector_0.1.0_20261229_win/) |
+| 了解语音、桌面权限与模型交互 | [交互接口](windows/Vivian_0.8.1_20261229_win/reports/interaction/API.md) |
+| 对接角色与动作控制 | [Live2D 接口](windows/Vivian_0.8.1_20261229_win/reports/live2d/API.md) |
 
-- [30 分钟开发入门](docs/engineering/QUICKSTART.md) · [工程边界](docs/engineering/ARCHITECTURE.md) · [开发约定](CONTRIBUTING.md)
-- [界面与快捷键](docs/handoff/UI操作与快捷键.md) · [智能体手册](docs/handoff/Agent使用说明.md)
+## 在测试台里核对一次改动
 
-## 运行 VivianAgent 开发源码
+首次导入项目文件夹建立快照。修改文件后再次导入，在“文件对比”中搜索原文件名，可以查看变化和可比较文本的逐行差异。历史库只保存在本机。
 
-Windows x64 上解压完整源码目录，准备 Python 3.14.7 或更高的 3.14 补丁版和 uv。双击根目录的 `start-vivian-agent.cmd`，无需 PowerShell 7。入口优先使用现有 .venv，首次安装或环境检查失败时通过 uv 按锁文件初始化，缺少本地缓存时需要联网。运行时请保留命令窗口。更新源码后如锁文件变化，请用下方 PowerShell 7 命令同步依赖。开发与测试还需 Node.js，建议 24 或 26。更名版尚未重新发布。已发布的 R11 预览包使用原入口和随包说明。
+要观察模型，选择已准备好依赖的本机版本目录，在“实时模型”页选择模型并点击测试。M01 会展示该次运行的采样。对 ZIP 或静态报告只能做离线比较。首次使用需自行导入版本，下载包不会预置个人快照。
 
-## 从源码运行
+## 使用边界
 
-```powershell
-# 在解压后的项目根目录执行
-.\scripts\bootstrap.ps1
-.\scripts\dev.ps1
-```
+- 在线对话需自行配置服务。发送前确认允许传出的内容和服务费用。请勿提交密钥、工作区、聊天或测试台数据库。
+- 语音合成、音色质检、Live2D 和训练实验分别依赖本地工具与获授权的资源。适用条件见两个项目的说明。
+- 0.8.1 的源码入口在 `windows/`。仓库根目录原有的 `src/`、`native_app/` 和启动脚本属于早期开发树。查阅旧版请打开 [v0.1.0 源码](https://github.com/Astumble/Vivian/tree/v0.1.0) 和 [当时的开发说明](https://github.com/Astumble/Vivian/blob/v0.1.0/README.md)。
 
-本机的 `.fusion-dev/workspace.txt` 指向 UserData/development/Workspace 内已校验的开发工作区，启动后会读写真实项目。如有实例正在使用该目录，请先保存并正常退出。独立下载的源码未配置该文件时使用 `.fusion-dev/Workspace`。工程包不带用户项目、Raven 或 Minimal 的真实配置。
-旧项目保留 JSON 与 Markdown。开发源码支持在隔离副本上迁移到 SQLite，并打开已迁移的项目。使用旧目录入口前先退出旧程序，任何编辑都会写入所选项目。
-
-## 本地验证与版本恢复
-
-在 PowerShell 7 中执行 `.\scripts\test.ps1 -Suite Smoke` 验证离线回合，再用 `.\scripts\ci.ps1` 执行完整检查。打开 [发布与恢复流程](docs/engineering/GIT-AND-RELEASE.md) 核对源码筛选、Windows 自动测试、SHA256 和上一版恢复步骤。仓库根目录不会自动连接模型。
-
-## 开发导航
-
-桌面入口在 native_app/commercial.py。核心源码在 src/vivian_agent，根目录同名包负责导入兼容。
-工作台入口是 ui/app/main.js。版本化接口以 [OpenAPI](contracts/api/v1/openapi.json) 为准，旧接口仍由 ui/routes.py 处理。
-插件从 bootstrap/agents.py 显式注册，不扫描用户的工作区代码。详见 [变更记录](CHANGELOG.md)。
-
-计划档案、验收证据和本机版本索引在开发机单独保存。参阅 [故障与恢复](docs/engineering/RUNBOOK.md)。
+[GitHub 版本管理和上传规范](GitHub版本管理和上传规范.md) · [贡献说明](CONTRIBUTING.md) · [全部标签](https://github.com/Astumble/Vivian/tags) · [发行记录](https://github.com/Astumble/Vivian/releases)
