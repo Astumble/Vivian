@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>大肥鱼 · 语音与口型复验</title>
+<style>
+:root{color-scheme:light;--ink:#1f2340;--gray:#565d76;--brand:#5248af;--line:#dddfee;--paper:#fff;--mint:#087869;--amber:#924311}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei UI",system-ui,sans-serif;background:#f5f5fa;color:var(--ink);font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+main{width:min(100%,1120px);margin:auto;padding:0 30px 36px}
+a{color:var(--brand);text-underline-offset:4px;text-decoration-thickness:1px}
+nav,.flex,header,.controls,.legend,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,header,footer,.flex{justify-content:space-between}
+nav{padding:18px 0 15px;border-bottom:1px solid var(--line);font-size:14px}
+nav div,footer div{display:flex;gap:18px;flex-wrap:wrap}
+header{padding:24px 0 18px;align-items:end}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,38px);line-height:1.3;letter-spacing:.01em}
+h2{font-size:19px}p,small,.legend,footer{color:var(--gray);font-size:14px}
+header p{margin-top:6px}
+button,select{font:inherit;font-size:14px;padding:8px 14px;cursor:pointer;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);max-width:100%}
+button:hover{border-color:var(--brand)}button:disabled{opacity:.48;cursor:default}
+button[aria-pressed=true]{background:var(--brand);color:white;border-color:var(--brand);font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #948ae9;outline-offset:2px}
+#tabs{display:flex;flex-wrap:wrap;gap:7px}
+#about{padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:#efedfd;font-size:14px}
+#about.warn{background:#fff1e4;border-color:#fad5ad;color:var(--amber)}
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+article,.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px}
+article{padding:16px 19px}
+article strong{display:block;font-size:29px;line-height:1.3;margin:5px 0 6px;white-space:nowrap;color:var(--brand)}
+article small{font-size:12px}
+article strong i{font-size:15px;font-style:normal;font-weight:500}
+article.bad strong,#readout.bad{color:var(--amber)}
+.panel{padding:21px 22px}
+#readout{font-weight:600;color:var(--mint);font-size:16px}
+#details{margin-top:8px}
+.controls{margin:14px 0;gap:8px}
+input[type=range]{min-width:86px;flex:1 1 200px;accent-color:var(--brand)}
+.legend{gap:20px}
+.legend span:before{display:inline-block;content:"";vertical-align:middle;width:20px;height:3px;border-radius:4px;margin-right:6px;background:var(--brand)}
+.legend span+span:before{background:var(--mint)}
+#chart{width:100%;display:block;overflow:visible}
+#chart text{font-family:inherit;fill:#596079;font-size:12px}
+#note{margin:8px 0 0;padding:12px 15px;background:#f6f7fa;border-radius:9px}
+#note.warn{background:#fff3e7;color:#823805}
+#info{padding:16px 2px 21px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+#info h2{margin-bottom:4px;font-size:16px}
+footer{padding:16px 0;border-top:1px solid var(--line)}
+@media(max-width:810px){
+ main{padding-inline:16px}nav{gap:8px}#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .panel{padding:15px}article{padding:12px}article strong{font-size:25px}article small{font-size:12px}
+ #info{grid-template-columns:1fr;gap:14px}#tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ #tabs button{padding:9px 4px}.controls{gap:6px}.controls button{padding-inline:9px}
+ #case{min-width:0;width:auto;flex:1}.controls input{order:2;flex-basis:100%}#worst{order:3}
+ .legend{gap:11px;font-size:13px}header{padding-top:18px}#about{padding:12px}nav div,footer div{gap:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<nav><b>Vivian　/　本机交互</b><div><a href="../interaction/index.html">项目总览</a><a href="验收试听.html">语音试听</a><a href="README.md">复验说明</a></div></nav>
+<header><div><h1>语音与口型复验</h1><p>大肥鱼 · 选择一次测试，查看播放时钟和真实渲染的对齐情况。</p></div>
+<div id="tabs" role="group" aria-label="测试批次"></div></header>
+<div id="about"></div>
+<div id="cards" aria-label="本批次最大值"></div>
+<section class="panel">
+<div class="flex"><h2>同一句话的两条曲线</h2><span id="readout" aria-live="polite"></span></div>
+<p id="details"></p>
+<div class="controls">
+<button id="prev" aria-label="上一轮完整播放">上一轮</button>
+<select id="case" aria-label="完整播放轮次"></select>
+<button id="next" aria-label="下一轮完整播放">下一轮</button>
+<input id="range" type="range" min="0" step="1" aria-label="移动到另一轮完整播放">
+<button id="worst">定位偏差最大的一轮</button>
+</div>
+<div class="flex"><div class="legend"><span>参考音量</span><span>渲染嘴形</span></div><a id="trace">原始采样 ↗</a></div>
+<svg id="chart" role="img" aria-label="相同播放位置上的参考音量和嘴形值"></svg>
+<p id="note"></p>
+</section>
+<div id="info">
+<div><h2>怎么读图</h2><p>横轴是播放位置，纵轴是从 0 到 1 的相对数值。绿色峰值出现在紫色峰值右边，表示嘴形稍晚。两条曲线没有做时间平移。可拖动滑杆，也可用方向键选择轮次。</p></div>
+<div><h2>为什么打断轮次没有画曲线</h2><p>提前结束的片段用于测量停止输出和合嘴时间。完整播放才用来估计口型偏差。为避开启动与收尾，比较区间从约 0.1 秒后开始，在结束前约 0.07 秒截止。</p></div>
+</div>
+<footer><div><a id="summary">本轮报告</a><a id="metrics">统计明细</a><a id="events">运行记录</a></div><span>本机离线记录 · 不录音，不播放音频</span></footer>
+</main>
+<script type="application/json" id="payload">{{DATA}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const groups=JSON.parse($("payload").textContent);
+let g,index;
+const num=n=>String(Number(n.toFixed(2)));
+const lag=p=>p.weak?p.weak.extended_lag_ms:p.lag;
+function worst(){return g.plots.reduce((x,p,i)=>Math.abs(lag(p))>Math.abs(lag(g.plots[x]))?i:x,0)}
+function text(tag,content){const n=document.createElement(tag);n.textContent=content;return n}
+function card(title,stats){
+ const node=document.createElement("article");
+ const number=text("strong",stats?num(stats.max):"未记录");
+ if(stats)number.append(text("i"," ms"));
+ if(stats?.over)node.className="bad";
+ node.append(text("b",title),number,text("small",stats?stats.count+" 次 · P95 为 "+num(stats.p95)+" ms":"该版本无持续合嘴记录"));
+ return node;
+}
+function choose(i){
+ g=groups[i];
+ [...$("tabs").children].forEach((b,n)=>b.setAttribute("aria-pressed",String(n===i)));
+ const scope=g.warm?"设备启用另计 "+num(g.warm)+" 毫秒。":g.fps?"平均 "+num(g.fps)+" 帧/秒。":"";
+ $("about").textContent=g.cycles+" 轮，"+num(g.duration)+" 秒。"+scope+g.context;
+ $("about").className=g.met?"":"warn";
+ $("cards").replaceChildren(card("启动最慢用时",g.start),card("打断最慢用时",g.stop),card(g.plots.some(v=>v.weak)?"原记录最大偏差":"最大口型偏差",g.lag),card("打断至合嘴最长用时",g.closure));
+ $("case").replaceChildren(...g.plots.map((p,j)=>new Option("第 "+p.n+" 轮",String(j))));
+ $("range").max=g.plots.length-1;
+ $("summary").href=g.run+"/SUMMARY.md";$("events").href=g.run+"/events.jsonl";$("metrics").href=g.run+"/metrics.json";
+ display(worst());
+}
+function display(i){
+ index=Math.min(g.plots.length-1,Math.max(0,i));
+ const p=g.plots[index];
+ $("range").value=index;$("case").value=String(index);
+ $("prev").disabled=index===0;$("next").disabled=index===g.plots.length-1;
+ $("trace").href=p.file;
+ const v=lag(p);
+ $("readout").textContent=(p.weak?"扩展复核估计":"本轮口型")+(v<0?"提前 ":"落后 ")+Math.abs(v)+" 毫秒";
+ $("readout").className=Math.abs(v)>100?"bad":"";
+ $("details").textContent=g.plots.length+" 轮完整播放中的第 "+(index+1)+" 条记录 · "+p.output.length+" 帧参与对齐 · 相关系数 "+(p.weak?p.weak.extended_correlation:p.r).toFixed(4);
+ $("note").className=p.weak?"warn":"";
+ $("note").textContent=p.weak?
+   "原始比对只搜索 ±250 毫秒，记录到 "+p.lag+" 毫秒，相关系数仅 "+p.r+"。上方统计保留该值。扩大到 ±800 毫秒后，估计落后 "+p.weak.extended_lag_ms+" 毫秒。两种结果均超过 100 毫秒目标。":
+   p.dispatch==null?"本批次用旧版静音时钟，未单独记录同步请求耗时。":
+   "本轮口型请求处理耗时 "+num(p.dispatch)+" 毫秒。画面到达镜像需要时间，真实扬声器到人耳的延迟没有测量。";
+ draw();
+}
+function draw(){
+ const s=$("chart"),p=g.plots[index];
+ const w=Math.max(240,Math.round(s.clientWidth)),h=w<520?230:270;
+ const x0=31,y0=17,x1=w-12,y1=h-34;
+ s.setAttribute("viewBox","0 0 "+w+" "+h);s.replaceChildren();
+ function place(tag,attrs,body){
+  const n=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [key,val] of Object.entries(attrs))n.setAttribute(key,val);
+  if(body!==undefined)n.textContent=body;
+  s.append(n);return n;
+ }
+ const X=ms=>x0+(x1-x0)*ms/p.ms,Y=v=>y1-(y1-y0)*v;
+ for(const value of [0,.25,.5,.75,1]){
+  const y=Y(value);
+  place("line",{x1:x0,x2:x1,y1:y,y2:y,stroke:"#e4e5f0"});
+  if(value===0||value===.5||value===1)place("text",{x:x0-7,y:y+4,"text-anchor":"end"},String(value));
+ }
+ const step=w<490?1000:500;
+ for(let t=0;t<=p.ms-120;t+=step){
+  const x=X(t);
+  place("line",{x1:x,x2:x,y1:y0,y2:y1,stroke:"#ebeaf5"});
+  place("text",{x,y:y1+20,"text-anchor":"middle"},String(t/1000)+"s");
+ }
+ function line(values,color,thickness){
+  const d=values.map(([x,y],i)=>(i?"L":"M")+X(x).toFixed(1)+" "+Y(y).toFixed(1)).join(" ");
+  place("path",{d,stroke:color,"stroke-width":thickness,fill:"none","stroke-linejoin":"round","stroke-linecap":"round"});
+ }
+ line(p.input.map((v,k)=>[p.ms*k/(p.input.length-1),v]),"#6251c6",2.2);
+ line(p.output,"#087869",2.1);
+ for(const [x,y] of p.output)place("circle",{cx:X(x),cy:Y(y),r:w<510?1.35:1.95,fill:"#087869"});
+}
+groups.forEach((v,i)=>{const b=text("button",v.title);b.onclick=()=>choose(i);$("tabs").append(b)});
+$("prev").onclick=()=>display(index-1);$("next").onclick=()=>display(index+1);
+$("range").oninput=e=>display(Number(e.target.value));$("case").onchange=e=>display(Number(e.target.value));
+$("worst").onclick=()=>display(worst());
+choose(0);
+window.addEventListener("resize",draw);
+</script>
+</body>
+</html>

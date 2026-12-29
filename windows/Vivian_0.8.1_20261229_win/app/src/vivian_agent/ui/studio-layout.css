@@ -1,0 +1,176 @@
+/* 桌面工作台只有一条项目栏。折叠和宽度沿用项目设置。 */
+.single-sidebar [data-size-pane="rail"] { display:none }
+.single-sidebar #rail {
+  flex:0 0 auto; width:100%; height:auto; flex-direction:row; align-items:center;
+  padding:10px 8px; gap:6px; min-height:52px; border-bottom:1px solid var(--line);
+}
+.single-sidebar #rail .brand { margin:0; display:flex }
+.single-sidebar #rail .brand img { width:28px; height:28px }
+.single-sidebar #rail-views { flex:1; flex-direction:row; gap:2px }
+.single-sidebar #rail button { padding:6px 3px; width:auto; white-space:nowrap; font-size:12px }
+.single-sidebar #rail-views button { flex:1 }
+.single-sidebar #settings { margin:0; color:var(--dim) }
+.single-sidebar #tree-pane { container-type:inline-size }
+.single-sidebar #tree-pane .tree-row small { flex:none; font-size:10px }
+@container (max-width:205px) {
+  .single-sidebar #rail .brand,.single-sidebar #tree-pane .tree-row small { display:none }
+}
+#editor-pane { container-type:inline-size }
+#editor-caps { max-width:30%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+#editor-tabs { flex-wrap:wrap; height:auto; min-height:36px; min-width:0 }
+#editor-tabs .tab { min-height:32px; white-space:nowrap }
+#editor-main .note-toolbar, #editor-status, .chat-compose, #chat-hint-row { flex-shrink:0 }
+#editor-status { overflow-wrap:anywhere }
+#chat-input, #hv-compose #hv-input {
+  box-sizing:border-box; resize:none; min-height:46px; max-height:28vh; overflow-y:hidden;
+  line-height:1.5; min-width:0; font:inherit;
+}
+#chat-input { line-height:1.5 }
+#chat-panel .chat-compose { align-items:flex-end }
+#chat-panel .chat-compose :is(button,select,label) { margin-bottom:6px }
+#chat-panel #chat-runner { min-width:0; max-width:215px; text-overflow:ellipsis }
+#chat-hint-row { max-height:13vh; overflow:auto }
+@container (max-width:760px) {
+  #chat-panel .chat-compose #chat-input { flex:1 0 100%; width:100% }
+  #chat-panel #chat-runner { flex:1; max-width:none }
+  #chat-panel .chat-compose .auto-label { white-space:nowrap }
+}
+@container (max-width:495px) {
+  #editor-tabs .tab { padding-inline:6px }
+}
+@media (max-width:940px) {
+  #top { padding:7px 10px; min-height:46px }
+  .flow-header { padding:7px 10px; height:auto; flex-shrink:0 }
+}
+#catalog button { max-width:100%; text-align:left; overflow-wrap:anywhere; white-space:normal }
+#catalog small, .studio-panel output { overflow-wrap:anywhere }
+#flow-tools [hidden] { display:none!important }
+#hv-state:empty { display:none }
+#hv-details { margin:9px 0 }
+#hv-details summary { color:var(--dim); cursor:pointer; width:fit-content }
+#hv-details summary:hover { color:var(--accent) }
+#hv-details-title { font-size:12px }
+#hv-filters { position:sticky; top:-1px; gap:6px; background:var(--bg); padding:8px 0; z-index:1 }
+#hv-filters :is(input,select) { min-width:0; border:1px solid var(--line-strong); border-radius:7px; padding:6px 8px }
+#hv-filters input { flex:1 1 145px }
+#hv-filters select { max-width:150px }
+#hv-page { font-size:12px; color:var(--dim) }
+#hv-tasks { display:block; background:var(--panel) }
+#hv-tasks .hv-card { grid-template-columns:65px minmax(0,1fr) minmax(65px,15%) auto;
+  align-items:start; padding:10px 6px; border:0; border-radius:0; border-bottom:1px solid var(--line); margin:0; gap:8px }
+.hv-card summary { font-weight:600; cursor:pointer; overflow-wrap:anywhere }
+.hv-card details div { color:var(--dim); padding:6px 0; user-select:text }
+.hv-card .hv-stage { color:var(--accent); padding-top:2px }
+.hv-card.done .hv-stage { color:var(--ok) }
+.hv-card.failed .hv-stage,.hv-card.cancelled .hv-stage { color:var(--err); font-weight:600 }
+.hv-card.unknown .hv-stage { color:var(--warn) }
+.hv-card.asking .hv-stage,.hv-hint { color:var(--warn) }
+.hv-hint { grid-column:2/-1 }
+.hv-hint,.hv-card details div,.hv-bar small { overflow-wrap:anywhere }
+.studio-panel.graph-check { width:min(560px,92vw); display:flex; flex-direction:column; gap:12px; max-height:88vh; overflow-wrap:anywhere; user-select:text }
+.graph-check .check-steps { min-height:0; overflow:auto; padding:0 8px 0 0 }
+.check-steps section { padding:10px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.65 }
+.check-steps section span,.check-steps section small,#graph-message small { display:block }
+.graph-check .graph-route { border:0; background:none; color:var(--accent); font-weight:600; padding:0; text-align:left; white-space:normal }
+.graph-check .check-error { color:var(--err) }
+.graph-check .primary { align-self:flex-end }
+.graph-check .warn { color:var(--warn) }
+#hv-tasks .hv-card .hv-bar { gap:4px }
+#hv-tasks .hv-card button { padding:3px 7px; min-height:24px }
+#hv-members { gap:6px }
+.hv-member { padding:8px; gap:3px }
+.hv-toolbar { margin:6px 0 }
+#hv-tasks .hv-card summary { max-height:3.3em; overflow:hidden }
+#hv-tasks details[open] summary { max-height:none }
+#hv-tasks .hv-card .muted { white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+#hv-alerts .hv-summary { max-height:8em; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere }
+#graph-fields #graph-session-field:not([hidden]) { display:grid; gap:5px; grid-template-columns:minmax(0,1fr) }
+#graph-fields #graph-session { width:100% }
+#graph-session-field small { color:var(--dim); line-height:1.5 }
+#flow-viewport { user-select:none }
+#hv-compose #hv-input { flex:1 1 190px }
+@media (max-width:850px) {
+  #hv-tasks .hv-card { grid-template-columns:60px 1fr auto }
+  #hv-tasks .hv-card .hv-bar { grid-column:2/-1 }
+  #hv-tasks .hv-card .hv-bar:empty { display:none }
+}
+/* 会话区共用编辑器的最小宽度，时间线和正文各自滚动。 */
+#editor-main:is([data-tab=trace],[data-tab=approvals],[data-tab=chat]) #editor-status { display:none }
+#editor-main #editor-caps { cursor:pointer;color:#5b6980 }
+#editor-tabs .tab.on { color:#376ee5;border-color:#477dfa;background:none }
+#editor-body,#chat-panel,#activity-panel { min-width:0 }
+#chat-panel { background:white;--session:820px }
+#chat-messages { padding:20px max(18px,calc((100% - var(--session))/2));gap:22px;overflow-anchor:none }
+#editor-body .chat-msg { border:0;box-shadow:none;background:transparent;padding:0;min-width:0;border-radius:0;flex:none }
+#chat-messages .chat-msg.user { align-self:flex-end;color:#274777;max-width:88%;text-align:right }
+#chat-messages .chat-msg.user .chat-text { text-align:left;display:inline-block }
+#editor-body .chat-msg .chat-text,#editor-body .chat-msg.agent>pre { margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.8 "Segoe UI","Microsoft YaHei",sans-serif }
+.reply-actions { display:flex;align-items:center;gap:12px;margin-top:12px;color:#7a8496;font-size:11px;overflow-wrap:anywhere }
+.reply-actions button,.trace-mode,.task-link { cursor:pointer;color:inherit;background:none;font:inherit;border:0;padding:4px 7px;border-radius:6px;white-space:nowrap }
+.reply-actions button:hover,.trace-mode:hover,.task-link:hover,.trace-mode[aria-pressed=true] { background:#edf2fb;color:#275ecf }
+#chat-panel .chat-compose,#task-summary,#chat-panel #chat-hint-row { width:min(calc(100% - 30px),var(--session));margin:0 auto;box-sizing:border-box }
+#chat-panel .chat-compose { border:1px solid #dbe0e8;border-radius:22px;padding:10px 14px;box-shadow:0 3px 16px #202d480e;align-items:center;flex-wrap:wrap;gap:6px 12px }
+#chat-panel .chat-compose:focus-within { border-color:#8baff8 }
+#chat-panel .chat-compose #chat-input { border:0;outline:none;box-shadow:none;flex:1 0 100%;width:100%;min-height:42px;padding:5px;font-size:15px }
+#chat-panel .chat-compose :is(button,select,label) { margin:0;font-size:12px }
+#chat-panel .chat-compose #chat-runner { max-width:min(65%,290px);border:0;background:#f6f8fb }
+#chat-panel .chat-compose #chat-send { margin-left:auto;border-radius:20px;background:#4379f5;border-color:#4379f5;color:#fff;min-height:32px;padding:4px 14px }
+#chat-panel #chat-hint-row { padding:7px 4px 9px;font-size:11px;color:#737e92 }
+#task-summary:not([hidden]) { display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:3px 5px;margin-bottom:7px;border-radius:12px;color:#5f6d84;background:#f7f9fc;font-size:12px }
+.task-link { white-space:normal;text-align:left }
+.run-log,.file-summary { color:#69788e;font-size:13px;margin:0 0 14px;min-width:0;flex:none }
+.run-log>summary,.file-summary>summary,.event-group>summary { cursor:pointer;overflow-wrap:anywhere;padding:6px 0 }
+.run-events { max-height:32vh;overflow:auto;margin-top:6px }
+.file-summary { background:#f8f9fb;border-radius:12px;margin:16px 0 0;padding:8px 14px;color:#35435a }
+.changed-file { display:flex;gap:12px;border-top:1px solid #e3e9f1;padding:8px 0;overflow-wrap:anywhere }
+.changed-file span { flex:1 }
+.agent-text :is(h2,h3,h4,ul) { margin:6px 0 8px }
+.agent-text h2 { font-size:20px }
+.agent-text h3 { font-size:17px }
+.agent-text code { padding:1px 4px;background:#f3f5f9;border-radius:4px }
+#editor-body .chat-msg .session-code { padding:12px;background:#f6f8fb;border-radius:10px;max-height:48vh;overflow:auto;font:13px/1.65 var(--mono) }
+.output-cards { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:8px;margin-top:9px }
+.output-card { display:grid;gap:4px;min-width:0;text-align:left;background:#f8f9fb;border:1px solid #e8ebef;border-radius:12px;padding:11px 14px;color:inherit;cursor:pointer }
+.output-card small,.output-card b { overflow:hidden;text-overflow:ellipsis;white-space:nowrap }
+.output-card small { color:#727f94 }
+.output-card:hover { color:#376ee5;border-color:#bed1fc }
+.plus { color:#13845b }
+.minus,#editor-body .failed,.event-row.failed summary span { color:#b43438 }
+.project-path { display:flex;gap:8px;flex-wrap:wrap }
+.project-path input { flex:1 1 170px }
+.project-path button { flex:none }
+.journal-dialog { width:min(950px,94vw);height:min(720px,86vh);border-radius:16px;border:1px solid var(--line);padding:16px;color:var(--fg) }
+.journal-dialog[open] { display:flex;flex-direction:column;gap:10px }
+.journal-dialog::backdrop { background:#14192c55 }
+.journal-dialog .event-row pre { font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:32vh;overflow:auto }
+.journal-dialog .studio-top strong { flex:1 }
+.journal-area,#activity-panel:not([hidden]) { display:flex;flex:1;flex-direction:column;overflow:hidden;background:white;min-height:0 }
+.trace-controls { display:flex;gap:4px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap;color:#64708a;font-size:13px }
+.trace-filter { margin-left:auto;min-width:90px;max-width:100%;width:195px;padding:5px 10px;border-radius:8px;border:1px solid #e1e5ee }
+.event-list { overflow:auto;flex:1;min-height:0;scrollbar-gutter:stable;padding:0 14px 22px }
+.trace-empty { text-align:center;color:#768193;padding:15vh 10px }
+.event-row { border-bottom:1px solid #eef1f6;--lane:#4c7cbe }
+.event-row summary { cursor:pointer;display:grid;grid-template-columns:64px 68px minmax(0,1fr);align-items:center;gap:9px;padding:8px 3px;font-size:13px }
+.event-row summary:hover,.event-row[open] summary { background:#f8faff }
+.event-row time { color:#8893a4;font-size:11px;font-variant-numeric:tabular-nums }
+.event-row summary b { font-size:11px;padding:3px 4px;border-radius:5px;text-align:center;color:var(--lane);background:color-mix(in srgb,var(--lane) 10%,white) }
+.event-row summary span { text-overflow:ellipsis;white-space:nowrap;overflow:hidden;color:#485367 }
+#editor-body .event-row pre { padding:12px 16px;font:12px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f9fd;border-radius:9px;margin:2px 0 8px;max-height:35vh;overflow:auto }
+.event-group { margin-top:8px;border-bottom:1px solid #e9edf3;font-size:13px }
+.event-group>summary { white-space:pre-line;max-height:80px;overflow:auto }
+.time-strip { position:sticky;top:0;padding:10px 6px 8px;border-bottom:1px solid #e8ecf4;background:white;z-index:1 }
+.time-track { display:flex;align-items:center;gap:10px;color:#8691a4;font-size:11px;line-height:17px }
+.time-bars { position:relative;height:9px;flex:1;background:#f7f8fc }
+.segment { position:absolute;top:0;min-width:3px;height:9px;padding:0;border:0;border-radius:2px;background:var(--lane,#4c7cbe);cursor:pointer;opacity:.85 }
+.segment:hover { outline:2px solid #314d6d }
+.lane-1 { --lane:#815eac }
+.lane-2 { --lane:#cf721a }
+.pending-approval:not(:empty) { background:#f4f8ff;max-height:35vh;overflow:auto;padding:12px }
+@container (max-width:520px) {
+  .event-row summary { grid-template-columns:56px minmax(0,1fr);gap:5px }
+  .event-row time { display:none }
+  #chat-panel .chat-compose #chat-runner { max-width:100% }
+  #chat-panel #chat-hint-row { max-height:54px }
+  #editor-tabs .tab { font-size:12px;padding-inline:5px }
+}
+

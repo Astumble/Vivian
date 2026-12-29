@@ -1,3 +1,11 @@
+# Vivian 0.8.1 · Windows
+
+[主程序源码与构建步骤](windows/Vivian_0.8.1_20261229_win/README.md) · [VivianInspector 0.1.0 测试台](windows/VivianInspector_0.1.0_20261229_win/README.md)
+
+当前 Windows 源码位于 `windows/` 下。请保留两个子目录的相对位置，按主程序目录里的说明准备依赖和外部模型。仓库原有开发树和说明保留在下方，适用于早期版本。
+
+---
+
 # VivianAgent · M13.23
 
 这是开发源码。每版程序、启动器与手册独立存放。个人工作区、模型凭据和本机回滚材料不随源码发布。

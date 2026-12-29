@@ -1,0 +1,3 @@
+# Keep fixture hashes and Windows entry point line endings intact.
+* -text
+*.png binary
