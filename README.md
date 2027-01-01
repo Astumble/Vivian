@@ -2,11 +2,22 @@
 
 Vivian 把笔记、对话、记忆检索和工作流放在一个 Windows 桌面工作台里。配套的 VivianInspector 0.1.1 可以查看本机检索过程和相邻版本的文件差异。
 
-**[下载 0.8.3 源码](https://github.com/Astumble/Vivian/releases/tag/v0.8.3)** · [主程序构建](windows/Vivian_0.8.3_20270101_win/README.md) · [监测器构建](windows/VivianInspector_0.1.1_20270101_win/README.md) · [版本记录](CHANGELOG.md)
+**[下载 Windows x64 免安装包 · 470.5 MiB](https://github.com/Astumble/Vivian/releases/download/v0.8.3/Vivian_0.8.3_20270101_win-x64-portable.zip)**　[校验文件](https://github.com/Astumble/Vivian/releases/download/v0.8.3/Vivian_0.8.3_20270101_win-x64-portable.zip.sha256)　[全部附件](https://github.com/Astumble/Vivian/releases/tag/v0.8.3)
 
-本版提供 Windows x64 源码，需本机构建。未附安装包、模型权重、私人配置或会话数据库。
+## 解压后直接启动
+
+1. 下载文件名以 `-win-x64-portable.zip` 结尾的压缩包。完整解压到一个可写的新目录，例如 `D:\Vivian`。保留两个同级文件夹的原名和相对位置。
+2. **主程序**　打开 `Vivian_0.8.3_20270101_win`，双击 `Vivian.exe`。
+3. **监测器**　打开 `VivianInspector_0.1.1_20270101_win`，双击 `Vivian测试台.exe`。实时功能需要同时打开工作台。
+4. 本地检索模型已随包提供。在线对话需自行配置 DeepSeek 密钥，使用外部服务可能产生费用。已有用户请先备份工作区，避免覆盖原有目录。请勿转发已配置过密钥的程序目录。
+
+核心入口无需自行编译或另装 Python、Qt、Node.js。适用 Windows x64，需系统支持 .NET Framework 和 Qt WebEngine。启动器未做代码签名。独立训练环境、外部语音、面捕模型、角色资源和相应 SDK 需另行准备。第三方许可详见包内 `notices/NOTICE.md`。本版未附私有对话或测试数据库。
+
+`.zip.sha256` 是校验用文本文件。可以用 PowerShell 执行 `Get-FileHash -Algorithm SHA256 .\Vivian_0.8.3_20270101_win-x64-portable.zip`，与校验文件对照。`-source.zip` 是开发者源码，GitHub 自动添加的 `Source code` 为整仓快照，两者都不含这两个可直接运行的启动器。
 
 ## 从源码开始
+
+**[下载 0.8.3 源码（需构建）](https://github.com/Astumble/Vivian/releases/download/v0.8.3/Vivian_0.8.3_20270101_win-source.zip)** · [主程序构建](windows/Vivian_0.8.3_20270101_win/README.md) · [监测器构建](windows/VivianInspector_0.1.1_20270101_win/README.md) · [版本记录](CHANGELOG.md)
 
 1. 从发行页下载 `Vivian_0.8.3_20270101_win-source.zip` 和同名校验文件。用 PowerShell 执行 `Get-FileHash -Algorithm SHA256 .\Vivian_0.8.3_20270101_win-source.zip`，核对无误后解压。
 2. 保留 [windows](windows/) 下两个同级目录的名称。按构建说明准备 Python 3.14.7、uv、npm、PowerShell 7 和 BGE 中文模型。主程序和监测器各建一个虚拟环境。

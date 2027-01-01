@@ -1,12 +1,15 @@
 # 版本记录
 
-## 0.8.3 · 2027-01-01 · Windows 源码
+## 0.8.3 · 2027-01-01 · Windows x64 免安装版与源码
+
+- 2027-01-01 在原标签下补充[免安装包](https://github.com/Astumble/Vivian/releases/download/v0.8.3/Vivian_0.8.3_20270101_win-x64-portable.zip)和[独立校验文件](https://github.com/Astumble/Vivian/releases/download/v0.8.3/Vivian_0.8.3_20270101_win-x64-portable.zip.sha256)。沿用 0.8.3 源码和配套监测器 0.1.1。保留原源码附件，未移动版本标签。两款启动器未签名。
+- 包含相对路径的 Python、Qt、Node.js、运行依赖和本地中文检索模型。独立语音、角色和训练环境仍需自备。
 
 [发行说明](https://github.com/Astumble/Vivian/releases/tag/v0.8.3) · [Vivian 0.8.3](windows/Vivian_0.8.3_20270101_win/README.md) · [VivianInspector 0.1.1](windows/VivianInspector_0.1.1_20270101_win/README.md)
 
 - 相对上一公开版加强会话内原句筛选，区分当前约定、取消、历史与备用方案。包含 0.8.2 的本地改动。
 - 测试台提供工作台现场向量投影，最多接收 2,048 个会话，展示 1,024 个轮次节点。文件对比使用独立的相邻版本记录。
-- 两个项目分开安装依赖，使用同级目录配对。外部模型、语音及角色资源自备。升级前备份工作区，回退时请用独立副本打开[前一版本](https://github.com/Astumble/Vivian/releases/tag/v0.8.1)。
+- 从源码构建时两个项目分开安装依赖，使用同级目录配对。升级前备份工作区，回退时请用独立副本打开[前一版本](https://github.com/Astumble/Vivian/releases/tag/v0.8.1)。
 - 已验证合成数据计数与证据传递。大图帧率、工作流远缩显示存在问题，换序提问有一项已知失败。未验证真实模型的回答质量和长时间运行稳定性。
 
 ## 0.8.1 · 2026-12-29 · Windows 源码
