@@ -1,0 +1,82 @@
+{
+  "methods": {
+    "api.help": "",
+    "runtime.start": "",
+    "runtime.stop": "",
+    "state.get": "",
+    "pet.set": "enabled",
+    "character.create": "character",
+    "character.list": "",
+    "character.get": "character",
+    "character.configure": "character tier",
+    "layer.generate": "character backend? source?",
+    "layer.import": "character source",
+    "layer.create": "character source role group? visible? clip?",
+    "layer.split": "character index box role",
+    "layer.edit": "character index role? opacity? dx? dy? position? group? visible? clip?",
+    "layer.redo": "character index source?",
+    "layer.list": "character",
+    "layer.check": "character",
+    "physics.set": "character enabled",
+    "model.bind": "character mode?",
+    "model.build": "character mode?",
+    "model.preview": "character",
+    "model.register": "character",
+    "model.load": "character",
+    "model.inspect": "",
+    "model.calibrate": "gain?",
+    "model.parameters": "offset?",
+    "emotion.set": "valence? scene? intensity? text? turn? busy?",
+    "motion.perform": "scene? intensity? text? turn? busy? valence?",
+    "motion.stop": "turn?",
+    "speech.sync": "duration envelope scene? turn?",
+    "task.list": "",
+    "task.status": "task",
+    "task.cancel": "task",
+    "task.resume": "task",
+    "training.start": "seed? incremental?",
+    "training.history": "",
+    "training.feedback": "action",
+    "training.activate": "id",
+    "training.infer": "features?",
+    "training.mode": "mode"
+  },
+  "scenes": [
+    "greet",
+    "think",
+    "work",
+    "success",
+    "failure",
+    "comfort",
+    "idle",
+    "quiet"
+  ],
+  "actions": [
+    "welcome",
+    "ponder",
+    "focus",
+    "cheer",
+    "concern",
+    "comfort",
+    "observe",
+    "still"
+  ],
+  "optional": "?",
+  "request_id": "optional slug",
+  "units": "duration seconds 0.2..60, envelope 2..1200 samples 0..1, valence -1..1, intensity 0..1",
+  "binding": [
+    "analytic",
+    "tha4"
+  ],
+  "strategy": [
+    "auto",
+    "network",
+    "rules"
+  ],
+  "backend": [
+    "fixture",
+    "external"
+  ],
+  "source": "relative workspace PNG, JPG or PSD",
+  "box": "left top right bottom in pixels"
+}

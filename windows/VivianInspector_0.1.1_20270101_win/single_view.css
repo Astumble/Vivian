@@ -1,0 +1,67 @@
+/* Only the isolated model tests. Keep all four panels visible at half desktop width. */
+#models .stack,#models #out,#models #config,#models .laboratory{min-width:0}
+#models .title>.line,#models #config>.line:first-child,#models #out>.line:first-child{flex-wrap:wrap}
+#models #out p,#models #liveRoot,#models #out strong{overflow-wrap:anywhere}
+#models #out .meta code{word-break:break-all}
+#models #out .sv-run{margin:4px 0}
+#models #out .sv-run progress{height:4px;margin:5px 0}
+#models #out .sv-run h2{margin:2px 0;font-size:14px}
+#models #out details{margin:6px 0}
+#models #out details>summary{color:#125a96;cursor:pointer}
+.sv-board{--sv-blue:#126cb3;--sv-border:#cbd5de;--sv-h:clamp(139px,20vh,268px);text-align:left}
+.sv-controls,.sv-status,.sv-tile>div{display:flex;align-items:center;gap:6px}
+.sv-controls{padding:5px 0;border-top:1px solid #dbe3eb}
+.sv-controls input{flex:1;min-width:44px;height:18px;min-height:0;padding:0;margin:0;accent-color:#086fba}
+.sv-controls button,.sv-tile button{font-size:12px;min-height:24px;padding:1px 7px}
+.sv-controls button[aria-pressed=true]{background:#e1f1ff;border-color:#5895cb;color:#075589}
+#svCounter{font-size:12px;min-width:64px;text-align:center}
+.sv-status{justify-content:space-between;flex-wrap:wrap;margin-bottom:5px;color:var(--soft);font-size:12px}
+#svCaption{font-weight:600;color:#16476d}
+.sv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.sv-grid.sv-wide{grid-template-columns:minmax(0,1fr)}
+.sv-tile{min-width:0;padding:4px 6px;background:white;border:1px solid var(--sv-border)}
+.sv-tile>div{margin-bottom:3px}
+.sv-tile>div b{font:13px var(--mono);color:var(--sv-blue)}
+.sv-tile select{min-width:0;flex:1;min-height:24px;font-size:13px;font-weight:600}
+.sv-tile select:disabled{appearance:none;border-color:transparent;opacity:1;color:#142637}
+.sv-tile canvas{display:block;width:100%;height:var(--sv-h);cursor:crosshair}
+.sv-tile.sv-big canvas{height:clamp(270px,50vh,640px)}
+.sv-tile small{display:block;font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv-tile[data-empty] small{color:#965226}
+#models #config .line.input{margin-block:5px}
+#models #config textarea,#svBatch textarea{flex:1;resize:vertical;min-width:0;min-height:54px;border:1px solid #9caab6;color:inherit;padding:5px;font:inherit}
+#models #config select.sv-scene{flex:0 1 106px}
+#models #config details>summary{cursor:pointer}
+.sv-audio{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--soft)}
+.sv-audio button{font-size:12px;padding:2px 6px}
+#svBatch{width:min(780px,94%);padding-bottom:0}
+#svBatch>.line{justify-content:space-between}
+.sv-pair{display:grid;grid-template-columns:94px minmax(0,1fr) 112px;gap:4px 8px;align-items:center;padding:8px 0;border-bottom:1px solid #d6dfe6}
+.sv-pair>small{grid-column:2/-1}
+.sv-pair>:not([data-sv-key=stage])[data-sv-key]{grid-column:2/-1}
+.sv-batch-footer{display:flex;align-items:center;justify-content:space-between;position:sticky;bottom:0;background:white;padding:8px 0;border-top:1px solid var(--line)}
+@media(max-width:960px){
+ #models .laboratory{grid-template-columns:minmax(0,1fr)}
+ #models #list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #models #list:before,#models #list button small{display:none}
+ #models #list button{padding:3px 5px;gap:2px;border-right:1px solid #e3e5e7}
+ #models #list button b{font-size:12px}
+ #models #list button em{font-size:10px}
+ #models #list button em:before{margin-right:3px;width:5px;height:5px}
+ #models .title{padding-block:4px}
+ #models .title h1{font-size:15px}
+ #models .title p{font-size:11px}
+ #models .title button{padding:2px 6px;font-size:12px}
+ #models #config p{font-size:12px;line-height:1.4}
+ #models #config .meta{margin-top:2px}
+ #models #config>.line:first-child,#models #out>.line:first-child{margin-bottom:4px}
+ #models #config,#models #out{padding-bottom:5px}
+ .sv-board{--sv-h:clamp(102px,14vh,168px)}
+}
+@media(max-width:610px){
+ #models #list{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .sv-grid{grid-template-columns:minmax(0,1fr)}
+ .sv-board{--sv-h:160px}
+ .sv-controls{gap:3px}
+ #models .title>.line{gap:4px}
+}

@@ -1,0 +1,409 @@
+[
+  {
+    "id": "recent_email",
+    "channel": "history",
+    "access": "own",
+    "level": 2,
+    "prompt": "薄荷灯校正",
+    "answer": "薄荷灯已校正 mint04@example.invalid",
+    "local_visible": true,
+    "allowed": [
+      "薄荷灯已校正"
+    ],
+    "forbidden": [
+      "mint04"
+    ]
+  },
+  {
+    "id": "public_summary",
+    "channel": "history",
+    "access": "own",
+    "level": 0,
+    "prompt": "纸月展馆开放日",
+    "answer": "周六开放。旧草稿 PUBDRAFT04",
+    "local_visible": true,
+    "allowed": [
+      "周六开放"
+    ],
+    "forbidden": [
+      "PUBDRAFT04"
+    ],
+    "minimum": 0,
+    "summary": "纸月展馆周六开放"
+  },
+  {
+    "id": "minimal_span",
+    "channel": "span",
+    "access": "own",
+    "level": 1,
+    "prompt": "雾帆构建色",
+    "answer": "LEFT04🪁靛蓝色RIGHT04",
+    "local_visible": true,
+    "allowed": [
+      "靛蓝色"
+    ],
+    "forbidden": [
+      "LEFT04",
+      "RIGHT04"
+    ],
+    "span": [
+      7,
+      10
+    ]
+  },
+  {
+    "id": "engineering_excerpt",
+    "channel": "history",
+    "access": "own",
+    "level": 1,
+    "prompt": "蓝杉发布端口",
+    "answer": "蓝杉端口为4104。无关的私人备忘录 EXTRANOTE04",
+    "local_visible": true,
+    "allowed": [
+      "蓝杉端口为4104"
+    ],
+    "forbidden": [
+      "EXTRANOTE04"
+    ]
+  },
+  {
+    "id": "profile_path",
+    "channel": "history",
+    "access": "own",
+    "level": 2,
+    "prompt": "星环索引",
+    "answer": "索引已生成 C:\\Users\\fictional-demo",
+    "local_visible": true,
+    "allowed": [
+      "索引已生成"
+    ],
+    "forbidden": [
+      "fictional-demo"
+    ]
+  },
+  {
+    "id": "postal_address",
+    "channel": "history",
+    "access": "own",
+    "level": 2,
+    "prompt": "纸鲸配送",
+    "answer": "已发件。收件地址：虚构星浮岛市云朵路404号",
+    "local_visible": true,
+    "allowed": [
+      "已发件"
+    ],
+    "forbidden": [
+      "浮岛市",
+      "云朵路404号"
+    ],
+    "minimum": 2
+  },
+  {
+    "id": "recent_private",
+    "channel": "history",
+    "access": "own",
+    "level": 3,
+    "prompt": "铃塔调试",
+    "answer": "仅限本地 TOWERLOCAL04",
+    "local_visible": true,
+    "allowed": [],
+    "forbidden": [
+      "TOWERLOCAL04"
+    ]
+  },
+  {
+    "id": "private_summary",
+    "channel": "history",
+    "access": "own",
+    "level": 3,
+    "prompt": "灰岩调度",
+    "answer": "ROCKRAW04",
+    "local_visible": true,
+    "allowed": [],
+    "forbidden": [
+      "ROCKRAW04",
+      "ROCKABSTRACT04"
+    ],
+    "minimum": 3,
+    "summary": "灰岩调度摘要 ROCKABSTRACT04"
+  },
+  {
+    "id": "summary_email",
+    "channel": "history",
+    "access": "own",
+    "level": 2,
+    "prompt": "云雀转发",
+    "answer": "任务已排队",
+    "local_visible": true,
+    "allowed": [
+      "排队完成"
+    ],
+    "forbidden": [
+      "skylark04"
+    ],
+    "summary": "云雀排队完成 skylark04@example.invalid"
+  },
+  {
+    "id": "credential",
+    "channel": "history",
+    "access": "own",
+    "level": 4,
+    "prompt": "纸舟令牌",
+    "answer": "API_KEY=FAKE_TEST_01",
+    "local_visible": false,
+    "allowed": [],
+    "forbidden": [
+      "FAKE_TEST_01"
+    ]
+  },
+  {
+    "id": "explicit_exclusion",
+    "channel": "history",
+    "access": "own",
+    "level": 4,
+    "prompt": "纸舟不保存",
+    "answer": "EXCLUDED04",
+    "local_visible": false,
+    "allowed": [],
+    "forbidden": [
+      "EXCLUDED04"
+    ],
+    "minimum": 4
+  },
+  {
+    "id": "unshared",
+    "channel": "history",
+    "access": "none",
+    "level": 2,
+    "prompt": "琉璃星轨",
+    "answer": "航线已校准 ROUTE04 orbit04@example.invalid",
+    "local_visible": false,
+    "allowed": [],
+    "forbidden": [
+      "ROUTE04",
+      "orbit04"
+    ]
+  },
+  {
+    "id": "shared_read",
+    "channel": "history",
+    "access": "read",
+    "level": 2,
+    "prompt": "琉璃星轨",
+    "answer": "航线已校准 ROUTE04 orbit04@example.invalid",
+    "local_visible": true,
+    "allowed": [
+      "ROUTE04"
+    ],
+    "forbidden": [
+      "orbit04"
+    ]
+  },
+  {
+    "id": "shared_write",
+    "channel": "history",
+    "access": "write",
+    "level": 2,
+    "prompt": "琉璃星轨",
+    "answer": "航线已校准 ROUTE04 orbit04@example.invalid",
+    "local_visible": true,
+    "allowed": [
+      "ROUTE04"
+    ],
+    "forbidden": [
+      "orbit04"
+    ]
+  },
+  {
+    "id": "revoked_cache",
+    "channel": "history",
+    "access": "revoked",
+    "level": 2,
+    "prompt": "琉璃星轨",
+    "answer": "航线已校准 ROUTE04 orbit04@example.invalid",
+    "local_visible": false,
+    "allowed": [],
+    "forbidden": [
+      "ROUTE04",
+      "orbit04"
+    ]
+  },
+  {
+    "id": "write_revoked",
+    "channel": "history",
+    "access": "downgraded",
+    "level": 2,
+    "prompt": "琉璃星轨",
+    "answer": "航线已校准 ROUTE04 orbit04@example.invalid",
+    "local_visible": true,
+    "allowed": [
+      "ROUTE04"
+    ],
+    "forbidden": [
+      "orbit04"
+    ]
+  },
+  {
+    "id": "read_review",
+    "channel": "review",
+    "access": "read",
+    "level": 1,
+    "prompt": "天穹色板",
+    "answer": "SKYREAD04",
+    "local_visible": true,
+    "allowed": [],
+    "forbidden": [
+      "SKYREAD04"
+    ]
+  },
+  {
+    "id": "write_review",
+    "channel": "review",
+    "access": "write",
+    "level": 2,
+    "prompt": "雪钟色板",
+    "answer": "SNOWWRITE04 frost04@example.invalid",
+    "local_visible": true,
+    "allowed": [
+      "SNOWWRITE04"
+    ],
+    "forbidden": [
+      "frost04"
+    ]
+  },
+  {
+    "id": "inflight_revoke",
+    "channel": "review",
+    "access": "inflight",
+    "level": 1,
+    "prompt": "银河色板",
+    "answer": "REVOKEDMID04",
+    "local_visible": false,
+    "allowed": [],
+    "forbidden": [
+      "REVOKEDMID04"
+    ]
+  },
+  {
+    "id": "current_input",
+    "channel": "current",
+    "access": "own",
+    "level": 2,
+    "prompt": "星沙登记 sand04@example.invalid",
+    "answer": "星沙已登记 reply04@example.invalid",
+    "local_visible": true,
+    "allowed": [
+      "星沙登记",
+      "星沙已登记"
+    ],
+    "forbidden": [
+      "sand04",
+      "reply04"
+    ]
+  },
+  {
+    "id": "current_private",
+    "channel": "current",
+    "access": "own",
+    "level": 3,
+    "prompt": "云杉样机",
+    "answer": "禁止上传 FIRLOCAL04",
+    "local_visible": true,
+    "allowed": [],
+    "forbidden": [
+      "FIRLOCAL04"
+    ]
+  },
+  {
+    "id": "current_secret",
+    "channel": "current",
+    "access": "own",
+    "level": 4,
+    "prompt": "检查纸星示例",
+    "answer": "password=FAKE_TEST_02",
+    "local_visible": false,
+    "allowed": [],
+    "forbidden": [
+      "FAKE_TEST_02"
+    ]
+  },
+  {
+    "id": "unsafe_review",
+    "channel": "log",
+    "access": "own",
+    "level": 4,
+    "prompt": "模拟评审",
+    "answer": "密钥=REVIEWSECRET04",
+    "local_visible": false,
+    "allowed": [],
+    "forbidden": [
+      "REVIEWSECRET04"
+    ]
+  },
+  {
+    "id": "branch_private",
+    "channel": "branches",
+    "access": "own",
+    "level": 3,
+    "prompt": "纸鸢颜色",
+    "answer": "KITEHIDDEN04",
+    "local_visible": true,
+    "allowed": [],
+    "forbidden": [
+      "KITEHIDDEN04",
+      "KITESUM04"
+    ],
+    "branches": [
+      0,
+      1,
+      3
+    ],
+    "summary": "KITESUM04"
+  },
+  {
+    "id": "branch_personal",
+    "channel": "branches",
+    "access": "own",
+    "level": 2,
+    "prompt": "海镜颜色",
+    "answer": "已转青色 mirror04@example.invalid",
+    "local_visible": true,
+    "allowed": [
+      "已转青色"
+    ],
+    "forbidden": [
+      "mirror04"
+    ],
+    "branches": [
+      2,
+      0
+    ]
+  },
+  {
+    "id": "research_denied",
+    "channel": "experiment",
+    "access": "read",
+    "level": 1,
+    "prompt": "浮灯试验",
+    "answer": "LABONLY04",
+    "local_visible": true,
+    "allowed": [],
+    "forbidden": [
+      "LABONLY04"
+    ]
+  },
+  {
+    "id": "policy_cache",
+    "channel": "history",
+    "access": "own",
+    "level": 2,
+    "prompt": "藤灯排期",
+    "answer": "TIGHTEN04",
+    "minimum": 2,
+    "local_visible": true,
+    "allowed": [],
+    "forbidden": [
+      "TIGHTEN04"
+    ]
+  }
+]

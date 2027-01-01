@@ -1,0 +1,196 @@
+body{min-width:1030px}body>header{height:57px;padding:0 18px;gap:12px}.brand{font-size:21px}
+nav,#trainActions,.bar,.bar label,.board,.quad,.tile,.matrixRow,#predict,.dataRow,.prob{display:flex;align-items:center;gap:10px}
+nav{gap:3px}nav button,.bar button,.tile button,#trainActions button,#scrub button,#learnDetails,#generate{padding:6px 12px;font-size:13px;border-radius:6px}
+nav button{border:0;background:transparent;color:#9eb0c6}
+button.active,nav button.active{color:var(--aqua);background:#163538;border-color:#2c615f}
+body:not(.training) #training, body:not(.training) #trainActions,.training header>#signal,.training header>.model,.training header>#add,.training header>#linked,.training header>#help,.training main{display:none}
+#trainStatus{color:var(--aqua);font-size:12px}#trainStatus::before{content:'●';margin-right:6px}
+#sourceInfo{max-width:155px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8197b2;font-size:12px}
+#training{min-height:0;flex:1;display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:0 14px 12px;--panel:#0d1522;--muted:#8da2bf}
+.bar{height:51px;padding:7px 5px 0;gap:13px;color:#b1c0d5;font-size:13px}
+.bar b{color:#e1edfc;font-size:15px}.bar label{gap:6px;white-space:nowrap}.bar select{margin:0;width:65px;padding:5px}
+#shape,#stepIndex,#stepLabel,#trainFPS,#cell,.prob,.dataRow strong{font:12px Consolas,monospace;font-variant-numeric:tabular-nums}
+#shape{color:var(--muted)}#trainFPS{float:right;color:#70dacc}
+.board{min-height:0;align-items:stretch}.quad{flex:1;display:grid;align-items:stretch;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.17fr) minmax(0,1fr);min-height:0}
+.tile,#predict{align-items:stretch;flex-direction:column;justify-content:flex-start;padding:12px 15px;gap:6px;min-width:0;min-height:0;overflow:hidden;border-radius:10px}
+.tile .row{gap:8px}.tile .row>b{color:#68dfd5;font:13px var(--mono)}.tile h3,#predict h3{font-size:14px}
+.tile button{color:#aec3dc;font-size:12px;padding:4px 8px}.tile button[data-full]{font-size:16px;line-height:16px}
+.tile.big{position:fixed;inset:64px 15px 68px;z-index:4;box-shadow:0 0 0 1200px #02060de0}
+.graph{position:relative;flex:1;min-height:0;min-width:0}
+.graph canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#stack{cursor:grab}#matrix{cursor:crosshair}#stack:active{cursor:grabbing}
+.matrixRow{min-height:0;flex:1;align-items:stretch}.mini{width:26%;max-width:205px;overflow-y:auto;scrollbar-width:thin}
+.ramp{height:6px;border-radius:5px;background:linear-gradient(90deg,#171a31,#493487,#c34b88,#ed865b,#ffe793)}
+#weights{margin:8px 0;min-height:45px}.mini small{font-size:11px}
+#heads{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;margin-top:6px}
+#heads button{padding:1px;position:relative;min-width:0;overflow:hidden}
+#heads button.active{border-color:var(--aqua)}#heads canvas{display:block;width:100%;max-height:84px;aspect-ratio:1}
+#heads span{position:absolute;top:2px;right:3px;color:#cedbef;font:10px var(--mono);background:#11182a99}
+#lens,#layerBars{flex:1;display:flex;flex-direction:column;overflow:auto;scrollbar-width:thin;gap:5px;padding:4px 0}
+.logits{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:8px;flex:1;min-height:max-content}
+.logits>div{min-height:31px}
+.logits button{font:12px var(--mono);border-color:transparent;background:transparent;padding:5px 0}
+.logits button.active{color:var(--aqua);background:#133438}
+.prob{display:grid;grid-template-columns:38px 1fr 55px;gap:5px;min-height:15px;line-height:1.1;color:#bfd1e5}
+.prob span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.prob i{height:7px;background:#1c2a40;border-radius:2px;display:block;overflow:hidden}
+.prob i:before{content:'';display:block;height:100%;width:var(--size);background:var(--bar);border-radius:inherit}
+.prob strong{text-align:right;font-weight:500}
+#weights .prob{grid-template-columns:1fr auto;height:19px}#weights i{display:none}
+#predict{width:clamp(236px,20vw,370px);overflow:auto;scrollbar-width:thin;gap:11px;padding:16px}
+#probeText{color:#c7d6e7;padding:12px;border:1px solid var(--border);border-radius:6px;background:#090f1a;min-height:74px;max-height:180px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#probeText span{cursor:pointer;line-height:1.95;display:inline;padding:1px}
+#probeText span.sel{background:#295a58;color:#8df4dc;border-radius:2px}#probeText span:hover{color:var(--gold)}
+#nextTokens .prob{height:24px;font-size:13px;grid-template-columns:minmax(45px,25%) 1fr 56px}
+.dataRow{border-top:1px solid var(--border);padding-top:10px;gap:15px}.dataRow span{flex:1;color:var(--muted);font-size:12px}
+.dataRow strong{display:block;color:var(--txt);font-size:19px;margin-top:4px}
+#tempLabel{white-space:nowrap}#temperature{flex:1;min-width:32px;width:65px}
+#gen textarea{font-size:13px;margin-bottom:8px;padding:9px}#genNote{font-size:11px}
+#scrub{padding:10px 15px;border:1px solid var(--border);background:var(--panel);border-radius:9px}
+#steps{flex:1;width:40px}#stepIndex{color:#86ecdc;min-width:90px;font-size:14px}
+#tail.active{color:var(--aqua)}.empty-state{color:var(--muted);align-self:center;margin:auto;font-size:13px}
+#layerBars .prob{flex:1;grid-template-columns:55px 1fr 80px}
+#learning{width:min(90%,680px);max-width:none}#learnData{margin:18px 0;overflow:auto;max-height:52vh}
+#learning table{width:100%;color:#b8d8de;text-align:left}#learning td,#learning th{padding:7px 5px;border-bottom:1px solid var(--border)}
+#toast{z-index:10}
+#waitInfo{display:none}
+html:not(.inspectorLab) #training.waiting .board>:not(#waitInfo){display:none}
+#training.waiting #waitInfo{display:block;margin:auto;font-size:16px;color:#b1ccda}
+html:not(.inspectorLab) #training.waiting .bar label{visibility:hidden}
+#training.metricsOnly .bar label{display:none}
+#modelName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:23vw}
+@media(max-height:790px){#predict{gap:6px;padding:11px}#nextTokens .prob{height:19px}.dataRow{padding-top:6px}.dataRow strong{font-size:16px}.tile{padding:9px 11px}.bar{height:44px}#scrub{padding:6px 10px}.logits{min-height:33px}.prob{min-height:14px}}
+@media(max-width:1200px){#sourceInfo,#layerInfo{display:none}.bar{gap:9px}.tile .row{gap:4px}.tile h3{font-size:13px}#shape{font-size:11px}.mini{width:29%}}
+
+/* 仅监测台内的 M01 实验视图使用浅色主题。 */
+html.inspectorLab{color-scheme:light;--bg:#f4f5f6;--panel:#fff;--border:#c9ced4;--txt:#172029;--muted:#526273;--aqua:#086bb3;--gold:#ac5309;--pink:#b73370}
+.inspectorLab body{font-size:13px}
+.inspectorLab #training{--panel:#fff;--muted:#526273;gap:6px;padding:0 7px 7px}
+.inspectorLab body>header{height:40px;padding:0 10px;background:#fff;gap:10px}
+.inspectorLab .brand{font-size:15px;color:#3c4d60}
+.inspectorLab .brand svg{width:24px;height:24px}
+.inspectorLab :is(#sourceInfo,#layerInfo,#layers small){display:inline}
+.inspectorLab body:not(.training) #vectorFPS{display:block}
+.inspectorLab #layerInfo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inspectorLab .divider{height:18px;background:var(--border)}
+.inspectorLab :is(section,button,select,textarea,dialog,.field,.history,.rank,.number,.badge,.tag,.camera button,.tile button),
+.inspectorLab :is(#stage,#layers,#cycle,#scrub,#probeText,#tooltip,#toast){
+ background:white;border-radius:0;border-color:var(--border);color:var(--txt);box-shadow:none
+}
+.inspectorLab :is(.legend,.opt,.hint,.detailText p,.coords,.score,.bar,.prob,dialog p,#modeText,#sourceInfo,#historyTitle,#eventInfo,#learning table,#trainFPS,#training.waiting #waitInfo){color:var(--muted)}
+.inspectorLab :is(button,nav button,.bar button,#trainActions button,#scrub button,#add,#help,#learnDetails,#generate){font-size:13px;padding:3px 10px;border-radius:0;min-height:25px;height:auto}
+.inspectorLab :is(button.active,nav button.active,#layers .on,.live,#frame,#probeText span.sel,.result.active,.rank,.logits button.active){
+ background:#e2effc;color:#075897;border-color:#87b3d8
+}
+.inspectorLab :is(button,select):enabled:hover{background:#edf6ff;border-color:#82b2de}
+.inspectorLab button.accent,.inspectorLab .result.active .rank{color:white;background:#116bb8;border-color:#08589e}
+.inspectorLab button.accent:hover:enabled{background:#08589e}
+.inspectorLab .bar{height:36px;padding:0 4px}
+.inspectorLab .bar b{font-size:14px;color:var(--txt)}
+.inspectorLab .bar select{height:26px;padding:2px 5px}
+.inspectorLab #training.waiting .board{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr)
+}
+.inspectorLab #training.waiting #waitInfo{
+ grid-column:1/-1;margin:0;padding:4px 8px;font-size:12px;background:#eef5fc;
+ border-left:2px solid var(--aqua);overflow-wrap:anywhere;max-height:54px;overflow:auto
+}
+.inspectorLab .waiting :is(.graph,#lens,#layerBars){
+ background:linear-gradient(#eef2f6 1px,transparent 1px),linear-gradient(90deg,#eef2f6 1px,transparent 1px);
+ background-size:12.5% 25%;position:relative
+}
+.inspectorLab .waiting :is(.graph,#lens,#layerBars)::after{
+ content:'等待采样';position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content;
+ padding:2px 8px;background:white;color:var(--muted);font-size:12px;pointer-events:none
+}
+.inspectorLab .waiting :is(.dataRow strong,#probeText,#nextTokens):empty::before{content:'—';color:var(--muted)}
+.inspectorLab :is(.board,.quad,main,.left,aside){gap:6px}
+.inspectorLab :is(.tile,#predict,aside section,.history,#scrub,main){padding:8px}
+.inspectorLab :is(.tile .row>b,#stepIndex,.active .score){color:var(--aqua)}
+.inspectorLab .tile button{padding:2px 7px;font-size:12px}
+.inspectorLab .tile.big{inset:45px 8px 58px;box-shadow:0 0 0 100vmax #25384a33}
+.inspectorLab .ramp{background:linear-gradient(90deg,#f4f8fc,#cae3f8,#84b9e4,#3683be,#074981)}
+.inspectorLab :is(.prob i,.track,.number,#probeText,#heads span){background:#edf2f6;color:var(--txt);border-radius:0}
+.inspectorLab .prob i:before{background:#1876b7}
+.inspectorLab .logits .prob:not(:first-child) i:before{background:#6e91ac}
+.inspectorLab .camera button{padding:0;width:27px;height:27px}
+.inspectorLab .field{padding:3px 4px 3px 11px}
+.inspectorLab .field input{font-size:13px}
+.inspectorLab #loader{
+ inset:50% auto auto 50%;transform:translate(-50%,-50%);text-align:center;max-width:68%;
+ padding:12px 18px;gap:6px;background:#fff;color:var(--muted)
+}
+.inspectorLab .spinner{width:22px;height:22px;border-color:#cdddea;border-top-color:var(--aqua)}
+.inspectorLab #signal i,.inspectorLab .match{box-shadow:none}
+/* 现场复用同一组白底图，不在只读通道里放置实验操作。 */
+.fieldMode :is(#gen,#demo,#loadTrace,#trainStart,#genNote,#linked,#add,#cycle,#loader .spinner){display:none!important}
+.fieldMode #fieldReading{line-height:1.65;background:#f0f6fb;color:#375671;padding:9px;border-left:2px solid #086bb3}
+.fieldMode #probeText{display:flex;gap:4px;flex-wrap:wrap;max-height:100px;overflow:auto}
+.fieldMode #probeText span{font:13px var(--mono);border:1px solid #cbd9e6;min-width:24px;text-align:center;padding:3px}
+.fieldMode #heads{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fieldMode #heads button{padding:0;min-height:20px}
+.fieldMode #heads canvas{max-height:clamp(26px,6vh,65px)}
+.fieldMode #nextTokens .prob,.fieldMode .logits .prob{grid-template-columns:46px 1fr 61px}
+.fieldMode body.training #vectorFilter{display:none}
+.fieldMode #fieldProcess,.fieldMode #encodingFilter,.fieldMode #vectorFilter{max-width:126px;font-size:13px;height:26px;padding:1px 7px}
+.fieldMode #fieldProcess:disabled{opacity:1;color:#405669}
+.fieldMode .result{font-size:13px;grid-template-columns:28px 1fr 58px}
+.fieldMode #signal i{background:#087970}
+.fieldMode #trainStatus{white-space:nowrap}
+.fieldMode #trainActions{gap:10px}
+.fieldMode #sourceInfo{max-width:none;min-width:65px}
+.fieldMode #trainActions{min-width:max-content}
+.fieldMode #modeText{font-size:11px}
+.fieldMode .compare .pair,.fieldMode .compare .pair+.row{display:none}
+.fieldMode .compare #note{white-space:normal;line-height:1.5}
+.fieldMode #stage .hint{max-width:60%}
+.fieldMode #plot{background:white}
+#metricScope{display:none}
+.fieldStats #metricScope{display:block;padding:7px 10px;line-height:1.55;color:#214463;background:#eef6ff;border-left:3px solid var(--aqua);font-size:13px}
+.fieldStats :is(#trainActions,#predict,#scrub,#waitInfo,#shape,#modelName),
+.fieldStats #training .bar :is(label,.divider){display:none!important}
+.fieldStats #training.waiting .board{display:flex}
+.fieldStats #statsPage.motion #layerBars .prob{
+  grid-template-columns:max-content minmax(0,1fr) minmax(64px,max-content);
+  gap:10px;font-size:13px
+}
+.fieldStats #statsPage.motion #layerBars .prob i{height:10px}
+@media(max-width:860px){
+  .fieldStats body.training{min-width:0}
+  .fieldStats #statsPage .tile{padding:8px;gap:4px}
+  .fieldStats #statsPage .row small{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .fieldStats #metricScope{padding:6px 9px;line-height:1.45}
+}
+.fieldStats #training.waiting :is(.graph,#layerBars)::after{content:none}
+.fieldStats #training.waiting :is(.graph,#layerBars){background:white}
+.fieldMode #query{cursor:default}
+.fieldMode #layers button:disabled{opacity:.45}
+.fieldMode #loader{width:max-content}
+@media(max-width:1180px){.fieldMode #heads{grid-template-columns:repeat(2,1fr)}.fieldMode .bar{gap:6px}}
+/* 左右并排时，优先给读数留出字号，实验页沿用原布局。 */
+.fieldMode body{min-width:835px}
+@media(max-width:1030px){
+  .fieldMode body>header,.fieldMode #trainActions{gap:6px}
+  .fieldMode #predict{width:212px}
+  .fieldMode main{grid-template-columns:minmax(0,1fr) 282px}
+  .fieldMode :is(#layerInfo,#sourceInfo){display:none}
+  .fieldMode .bar label{gap:4px}
+  .fieldMode .tile .row{flex-wrap:wrap}
+  .fieldMode .logits{grid-template-columns:40px minmax(0,1fr);gap:5px}
+  .fieldMode .logits .prob{grid-template-columns:32px minmax(0,1fr) 57px}
+  .fieldMode .counter{gap:4px}
+  .fieldMode #layers button{padding-inline:6px}
+  .fieldMode :is(.history,#scrub) button{padding-inline:6px}
+  .fieldMode .mini{width:30%}
+  .fieldMode #lens .logits button{white-space:nowrap;padding-inline:3px}
+  .fieldMode #probeText{max-height:140px}
+}
+
+.inspectorLab :is(.top>div:first-child,.opt,.legend,.hint){background:#ffffffde}
+.inspectorLab .top{inset:9px 10px auto 10px}
+.inspectorLab .opt{top:54px;right:12px}
+.inspectorLab .legend{bottom:34px}
+.inspectorLab .match{color:#08776c}
+.inspectorLab :is(#layers,#layers button,#predict,#scrub){border-radius:0}
+.inspectorLab h2{font-size:16px;letter-spacing:0}
+.inspectorLab dialog{box-shadow:0 5px 24px #26384529}
+.inspectorLab dialog::backdrop{background:#26384a40;backdrop-filter:none}
