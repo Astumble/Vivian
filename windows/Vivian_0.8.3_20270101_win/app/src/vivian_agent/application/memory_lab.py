@@ -21,7 +21,7 @@ class Recipe:
 # Trusted recipes only. No dynamic imports or file names from the client.
 ENGINES = {"sparse": None, "personal-v1": Recipe(4, True, .08),
            "personal-lite": Recipe(2, False, .04)}
-DATASET = Path(__file__).resolve().parents[4] / "qa/retrieval/memory_cases.json"
+DATASET = Path(__file__).with_name("memory_cases.json")
 
 
 def build_id():
@@ -36,7 +36,8 @@ def build_id():
                  "memory_v7/history/__init__.py", "memory_v7/facts/__init__.py",
                  "memory_v7/fusion/__init__.py"):
         digest.update((Path(__file__).parent / name).read_bytes())
-    digest.update(DATASET.read_bytes())
+    if DATASET.is_file():
+        digest.update(DATASET.read_bytes())
     return digest.hexdigest()
 
 
@@ -62,6 +63,8 @@ def evaluate(profile):
     from .memory import Memory
     if profile not in ("quality", "interactive"):
         raise ValueError("INVALID_PROFILE")
+    if not DATASET.is_file():
+        raise ValueError("EVALUATION_DATA_UNAVAILABLE")
     fixture = json.loads(DATASET.read_text(encoding="utf-8-sig"))
     metrics = {}
     with TemporaryDirectory() as folder:

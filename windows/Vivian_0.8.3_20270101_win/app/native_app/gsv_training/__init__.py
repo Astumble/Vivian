@@ -1,17 +1,12 @@
 """CPU training boundary. PyTorch stays in the installed GPT-SoVITS runtime."""
 
-from contextlib import contextmanager
 from pathlib import Path
 import json
-import math
-import mmap
 import os
 import shutil
-import struct
 import subprocess
 import tempfile
 import time
-from uuid import uuid4
 import wave
 
 
@@ -112,54 +107,6 @@ def _checked(clips, check_cancel):
     return rows
 
 
-@contextmanager
-def _gradient_link(stage, env):
-    """Windows pagefile-backed, local to this run. No new fields in job files."""
-    from ..interaction.voice_probe import online
-    link = None
-    if os.name == "nt" and stage in ("sovits", "gpt") and online():
-        try:
-            tag = "Local\\VivianGrad-" + uuid4().hex
-            link = mmap.mmap(-1, 64 * 24, tagname=tag)
-            env["VIVIAN_GRAD_LINK"] = tag
-        except OSError:
-            pass
-    try:
-        yield link
-    finally:
-        if link is not None:
-            link.close()
-
-
-def _gradient_value(link, stage, step):
-    if link is None or type(step) is not int or step <= 0 or stage not in ("sovits", "gpt"):
-        return {}
-    # Skip stale, overwritten, torn or invalid entries instead of reusing a value.
-    first, norm, last = struct.unpack_from("<QdQ", link, (step % 64) * 24)
-    if first == last == step and math.isfinite(norm) and norm >= 0:
-        return dict(chunk=1 if stage == "sovits" else 2, grad=norm)
-    return {}
-
-
-def _observe_training(event, stage, worker, link):
-    try:
-        from native_app.inspector_feed import sample
-        step = event.get("step")
-        metrics = _gradient_value(link, stage, step)
-        # The stage and its measured secondary objective do not depend on the
-        # optional gradient transport. Only batch events own step numbers.
-        if type(step) is int and step > 0 and stage in ("sovits", "gpt"):
-            generator = stage == "sovits"
-            metrics["chunk"] = 1 if generator else 2
-            value = event.get("discriminator" if generator else "accuracy")
-            if type(value) in (int, float) and 0 <= value < 1e14 and (generator or value <= 1):
-                metrics["disc_loss" if generator else "top3"] = value
-        sample("voicefit", "update", worker=worker, steps=step,
-               progress=event.get("progress"), loss=event.get("loss"), **metrics)
-    except Exception:
-        pass  # The observer cannot cancel an optimizer or skip its normal progress event.
-
-
 def _execute(root, run, stage, callback, check_cancel, paused):
     # No shell, inherited API keys or user Python paths. The job owns its scratch files.
     keep = (
@@ -215,7 +162,7 @@ def _execute(root, run, stage, callback, check_cancel, paused):
         if os.name == "nt"
         else 0
     )
-    with _gradient_link(stage, env) as link, (run / (stage + ".log")).open("wb") as log, events.open("rb") as stream:
+    with (run / (stage + ".log")).open("wb") as log, events.open("rb") as stream:
         p = subprocess.Popen(
             command,
             cwd=run,
@@ -242,7 +189,6 @@ def _execute(root, run, stage, callback, check_cancel, paused):
                         stream.seek(pos)
                         break
                     event = json.loads(line)
-                    _observe_training(event, stage, p.pid, link)
                     callback(event)
                 if done:
                     break

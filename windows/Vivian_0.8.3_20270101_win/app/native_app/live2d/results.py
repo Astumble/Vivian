@@ -4,7 +4,6 @@ from dataclasses import dataclass, replace
 import time
 
 from .learning import ACTIONS
-from .generator import report
 
 
 @dataclass(frozen=True)
@@ -31,16 +30,6 @@ class Results:
             return
         if item.opid:
             self.last = dict(opid=item.opid, rendered=int(rendered), **(observed or {}))
-            report("result", **self.last)
-        if item.action < 0:
-            return
-        try:
-            from native_app import inspector_feed
-
-            inspector_feed.sample("stage", "result", action=item.action, rendered=int(rendered))
-        except Exception:
-            # A monitor must never stop local playback.
-            pass
 
     def dispatch(self, lane: str, name: str | None, seq: int, pet: bool, length: float, opid: int = 0) -> int:
         self.finish(lane)

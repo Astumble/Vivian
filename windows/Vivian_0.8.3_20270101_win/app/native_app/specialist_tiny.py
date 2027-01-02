@@ -1,4 +1,4 @@
-"""Isolate the existing M01 character model in a disposable local CPU process."""
+"""Isolate the existing character model in a disposable local CPU process."""
 from pathlib import Path
 import json
 import os
@@ -8,8 +8,7 @@ import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = ROOT.parents[2] if ROOT.parent.name=="current_test_version" else ROOT.parents[1]
-TRAIN = BASE/"Simulation_Training_LLM_of_CPU/.venv/Scripts/python.exe"
+TRAIN = Path(os.environ.get("VIVIAN_TINY_PYTHON") or ROOT / ".tiny/Scripts/python.exe")
 
 
 def experiment(port, text):
@@ -31,7 +30,7 @@ def experiment(port, text):
                     try:
                         out,_ = child.communicate(payload,timeout=.25)
                         if child.returncode:
-                            raise RuntimeError("M01 worker")
+                            raise RuntimeError("worker")
                         return json.loads(out)
                     except subprocess.TimeoutExpired:
                         payload = None
@@ -43,21 +42,16 @@ def experiment(port, text):
 
 
 def main():
-    sys.path.insert(0,str(ROOT/"qa/M01/vector_lab"))
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
     import tiny_train as tiny
     text = json.loads(sys.stdin.buffer.read(8192))
     tiny.torch.manual_seed(31)
     tiny.prepare(text)
-    class Last:
-        generated = ""
-        def capture(self,*args,**kwargs):
-            self.generated = kwargs.get("text","")
-    last = Last()
-    tiny.train_model(last,True)
-    tiny.generate(last,tiny.PROBE,.8)
+    tiny.train_model()
+    generated = tiny.generate(tiny.PROBE, .8)
     stats = tiny.stats[-1]
-    print(json.dumps(dict(model="M01 TinyGPT",steps=stats["step"],validationLoss=stats["val_loss"],
-                          continuation=last.generated[len(tiny.PROBE):],saved=False),allow_nan=False))
+    print(json.dumps(dict(model="TinyGPT",steps=stats["step"],validationLoss=stats["val_loss"],
+                          continuation=generated[len(tiny.PROBE):],saved=False),allow_nan=False))
 
 
 if __name__=="__main__":

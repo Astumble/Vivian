@@ -114,7 +114,7 @@ function mount(doc){
   const frame=doc.frame=el("iframe","diagram-frame");
   frame.title=doc.title+" · 流程图";
   frame.addEventListener("diagram-focus",()=>{
-    if(current===doc&&state.view==="flow")emit("inspector-selection");
+    if(current===doc&&state.view==="flow")emit("memory-selection");
   });
   frame.addEventListener("diagram-tools",()=>{
     if(doc===current)syncTools();

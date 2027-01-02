@@ -6,7 +6,6 @@ from pathlib import Path
 
 import numpy as np
 
-from ..interaction import voice_probe
 
 MODEL = Path(r"D:\Tools\GPT-SoVITS\runtime\Lib\site-packages\faster_whisper\assets\silero_vad.onnx")
 DIGEST = "591f853590d11ddde2f2a54f9e7ccecb2533a8af7716330e8adfa6f3849787a9"
@@ -46,14 +45,11 @@ class Detector:
         # WinMM supplies 20 ms blocks. This installed model expects 32 ms.
         buf = np.concatenate((self.pending, pcm))
         while buf.size >= 512:
-            started = voice_probe.start()
             prob, self.h, self.c = self.session.run(
                 None, dict(input=buf[:512][None], h=self.h, c=self.c, sr=self.rate)
             )
             self.score = float(prob.item())
             self.frames += 1
-            if started is not None:
-                voice_probe.vad(started, self)
             buf = buf[512:]
         self.pending = buf.copy()
         return self.score

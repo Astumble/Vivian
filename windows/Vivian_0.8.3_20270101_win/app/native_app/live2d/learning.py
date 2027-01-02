@@ -114,7 +114,7 @@ def forward(weights, x):
     return _evaluate(weights, x)[:3]
 
 
-def update(weights, x, y, aux, rate, observation=None):
+def update(weights, x, y, aux, rate):
     h, p, a, shifted, total = _evaluate(weights, x)
     # Match dz exactly: average over examples, sum the three control errors.
     # Use the same shifted logits as softmax, including when the target underflows.
@@ -123,13 +123,8 @@ def update(weights, x, y, aux, rate, observation=None):
     dz = np.hstack((p - np.eye(8)[y], 2 * (a - aux) * a * (1 - a))) / len(x)
     dh = (dz @ weights[2].T) * (1 - h * h)
     gradients = (x.T @ dh, dh.sum(0), h.T @ dz, dz.sum(0))
-    if observation is not None:
-        from native_app.inspector_feed import snapshot_step, observe_step
-        before = snapshot_step(weights)
     for value, grad in zip(weights, gradients):
         value -= rate * grad
-    if observation is not None:
-        observation.update(observe_step(before, weights, gradients, 2))
     return loss
 
 
@@ -183,9 +178,6 @@ class Brain:
             if self.weights is None:
                 return None
             hidden, p, a = forward(self.weights, np.array([x]))
-            observe = getattr(self, "_on_hidden", None)
-            if observe is not None:
-                observe(x, hidden[0], p[0])
             return dict(scores=p[0].tolist(), controls=a[0].tolist(), id=self.info["id"])
 
     def history(self):
@@ -266,18 +258,13 @@ class Brain:
         for epoch in range(offset, 41):
             losses = []
             batches = np.array_split(rng.permutation(len(x)), 16)
-            metrics = {}
-            for index, batch in enumerate(batches):
-                observe = metrics if epoch % 4 == 0 and index == len(batches)-1 else None
+            for batch in batches:
                 losses.append(
-                    update(weights, x[batch], y[batch], aux[batch], 0.12 if stamp["parent"] else 0.32, observe)
+                    update(weights, x[batch], y[batch], aux[batch], 0.12 if stamp["parent"] else 0.32)
                 )
             if epoch % 4 == 0:
                 # Preserve legacy checkpoint points as-is. The chart separates objectives.
                 curve.append(dict(epoch=epoch + 1, loss=float(np.mean(losses)), objective=OBJECTIVE))
-                from native_app.inspector_feed import sample
-                # The last batch owns the sampled gradients and the corresponding loss.
-                sample("stage", "update", steps=epoch+1, loss=losses[-1], **metrics)
                 if path:
                     save(
                         path,

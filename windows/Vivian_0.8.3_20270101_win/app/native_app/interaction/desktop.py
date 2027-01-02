@@ -14,7 +14,7 @@ import win32process
 from native_app.live2d.profile import read, save, within
 from . import windows as win
 
-SAMPLE = Path(__file__).resolve().parents[3] / "qa/interaction/sample_windows.py"
+SAMPLE = Path(__file__).with_name("sample_windows.py")
 
 
 def _rule(kind, value):

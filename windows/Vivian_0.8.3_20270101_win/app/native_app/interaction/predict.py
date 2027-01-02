@@ -140,14 +140,9 @@ class Predictor:
             grad[row, y] -= 1
             grad *= np.where(weights > 0, weights, weights * target / (1 - target + 1e-5)) / len(x)
             grad_w = x.T @ ((grad @ v.T) * (1 - h * h))
-            if (step+1)%10 == 0:
-                from native_app.inspector_feed import snapshot_step, observe_prediction
-                before = snapshot_step((w, v, b))
             w -= 1.6 * grad_w
             v -= 1.6 * h.T @ grad
             b -= 0.6 * grad.sum(0)
-            if (step+1)%10 == 0:
-                observe_prediction(step+1, before, (w, v, b), grad_w, h, grad, target, weights)
         name = uuid4().hex
         if persist:
             self.root.mkdir(parents=True, exist_ok=True)
@@ -192,9 +187,6 @@ class Predictor:
         z = hidden @ v + b
         p = np.exp(z - z.max())
         p /= p.sum()
-        observe = getattr(self, "_on_hidden", None)
-        if observe is not None:
-            observe(encoded, hidden, p)
         return [
             dict(text=labels[i], score=round(float(p[i]), 5))
             for i in np.argsort(-p)

@@ -2,12 +2,10 @@
 
 import gc
 import json
-import mmap
 import os
 from pathlib import Path
 import random
 import runpy
-import struct
 import sys
 import time
 
@@ -178,19 +176,6 @@ def batches(data, names, collate, epoch):
         yield collate(group), min(1.0, (pos + width) / len(indices)), len(indices)
 
 
-def _publish_gradient(step, norm):
-    # No extra pass over parameters. Keep this scalar out of emit() and its JSONL file.
-    tag = os.environ.get("VIVIAN_GRAD_LINK")
-    if not tag:
-        return
-    try:
-        with mmap.mmap(-1, 64 * 24, tagname=tag) as link:
-            offset = (step % 64) * 24
-            link[offset:offset + 24] = struct.pack("<QdQ", step, float(norm), step)
-    except Exception:
-        pass
-
-
 def update(optimizer, objective):
     import torch
 
@@ -315,10 +300,9 @@ def fit_sovits():
                 + generator_loss(fake)[0]
                 + ssl_cost
             )
-            norm = update(opt_g, objective)
+            update(opt_g, objective)
             discriminator.requires_grad_(True)
             steps += 1
-            _publish_gradient(steps, norm)
             emit(
                 f"SoVITS 第 {epoch}/{training.epochs} 轮",
                 0.28 + 0.39 * (epoch - 1 + part) / training.epochs,
@@ -364,9 +348,8 @@ def fit_gpt():
                 batch["bert_feature"],
             )
             objective = objective / batch["semantic_ids_len"].sum()
-            norm = update(optimizer, objective)
+            update(optimizer, objective)
             steps += 1
-            _publish_gradient(steps, norm)
             emit(
                 f"GPT 第 {epoch}/{options['gpt']} 轮",
                 0.7 + 0.28 * (epoch - 1 + part) / options["gpt"],

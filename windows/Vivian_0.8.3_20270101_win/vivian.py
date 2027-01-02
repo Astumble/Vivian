@@ -165,8 +165,6 @@ def main():
                 urlsplit(endpoint()).hostname not in {"127.0.0.1", "::1"}):
             parser.error("演练需要专用数据目录，模型仅限本机回环")
         registry = rehearsal_registry(base / "memory.sqlite", project_id(root))
-    from native_app.inspector_feed import install
-    install()
     if options.workbench:
         workbench(root, options.port, memory_registry=registry)
     else:

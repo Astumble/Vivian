@@ -60,7 +60,6 @@ def _fit():
 
 
 def text_point(text):
-    # Let the inspector finish any cold calibration before observing the single draft.
     _fit()
     (point,) = encoder().encode([text[-192:]])
     return point

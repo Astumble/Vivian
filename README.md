@@ -1,42 +1,33 @@
-# Vivian 0.8.3 · Windows
+# VivianAgent 0.8.3
 
-Vivian 把笔记、对话、记忆检索和工作流放在一个 Windows 桌面工作台里。配套的 VivianInspector 0.1.1 可以查看本机检索过程和相邻版本的文件差异。
+VivianAgent 是 Windows 桌面工作台，可以把笔记、对话和任务串成工作流，并在本机检索已保存的问答。
 
-**[下载 Windows x64 免安装包 · 470.5 MiB](https://github.com/Astumble/Vivian/releases/download/v0.8.3/Vivian_0.8.3_20270101_win-x64-portable.zip)**　[校验文件](https://github.com/Astumble/Vivian/releases/download/v0.8.3/Vivian_0.8.3_20270101_win-x64-portable.zip.sha256)　[全部附件](https://github.com/Astumble/Vivian/releases/tag/v0.8.3)
+**[下载 Windows x64 免安装包（466.7 MiB）](https://github.com/Astumble/Vivian/releases/download/v0.8.3-agent/VivianAgent_0.8.3_20270101_win-x64-portable.zip)**　[运行包校验文件](https://github.com/Astumble/Vivian/releases/download/v0.8.3-agent/VivianAgent_0.8.3_20270101_win-x64-portable.zip.sha256)　[发行页](https://github.com/Astumble/Vivian/releases/tag/v0.8.3-agent)
 
-## 解压后直接启动
+1. 将整个 ZIP 解压到可写的新目录。升级前请先备份工作区，0.8 系列可能共用本机数据目录。
+2. 打开 `Vivian_0.8.3_20270101_win`，双击 **Vivian.exe**。请保留包内所有子目录。启动器未做代码签名。
+3. 本地检索模型已随包提供。打开“查记忆”可检索当前项目保存的问答，回复下的“记忆来源”可查看关联内容。在线对话需自行配置 DeepSeek 密钥，使用外部服务可能产生费用。请勿转发配置过密钥的目录。
 
-1. 下载文件名以 `-win-x64-portable.zip` 结尾的压缩包。完整解压到一个可写的新目录，例如 `D:\Vivian`。保留两个同级文件夹的原名和相对位置。
-2. **主程序**　打开 `Vivian_0.8.3_20270101_win`，双击 `Vivian.exe`。
-3. **监测器**　打开 `VivianInspector_0.1.1_20270101_win`，双击 `Vivian测试台.exe`。实时功能需要同时打开工作台。
-4. 本地检索模型已随包提供。在线对话需自行配置 DeepSeek 密钥，使用外部服务可能产生费用。已有用户请先备份工作区，避免覆盖原有目录。请勿转发已配置过密钥的程序目录。
+适用于支持 .NET Framework 与 Qt WebEngine 的 Windows x64。工作台已带 Python、Qt、Node.js。语音、角色、面捕、训练和离线基准评估所需的额外资源须自行准备。
 
-核心入口无需自行编译或另装 Python、Qt、Node.js。适用 Windows x64，需系统支持 .NET Framework 和 Qt WebEngine。启动器未做代码签名。独立训练环境、外部语音、面捕模型、角色资源和相应 SDK 需另行准备。第三方许可详见包内 `notices/NOTICE.md`。本版未附私有对话或测试数据库。
+## 使用许可和来源
 
-`.zip.sha256` 是校验用文本文件。可以用 PowerShell 执行 `Get-FileHash -Algorithm SHA256 .\Vivian_0.8.3_20270101_win-x64-portable.zip`，与校验文件对照。`-source.zip` 是开发者源码，GitHub 自动添加的 `Source code` 为整仓快照，两者都不含这两个可直接运行的启动器。
+**源码公开，仅限非商业使用，二次开发须标注来源。** 未获另行书面授权，不得用于商业产品、收费服务或营利性业务。修改时保留作者、项目名称、原仓库地址及许可，说明主要改动。向他人提供时，请在 README 和适用的产品说明、帮助或关于页等显著位置标注。
 
-## 从源码开始
+> 本项目基于 [Astumble 的 VivianAgent](https://github.com/Astumble/Vivian) 二次开发。原仓库为 https://github.com/Astumble/Vivian 。主要改动为……（请填写实际内容）。
 
-**[下载 0.8.3 源码（需构建）](https://github.com/Astumble/Vivian/releases/download/v0.8.3/Vivian_0.8.3_20270101_win-source.zip)** · [主程序构建](windows/Vivian_0.8.3_20270101_win/README.md) · [监测器构建](windows/VivianInspector_0.1.1_20270101_win/README.md) · [版本记录](CHANGELOG.md)
+[许可全文](https://github.com/Astumble/Vivian/blob/v0.8.3-agent/LICENSE)只覆盖权利人有权授权的部分。直接采用或适配了 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 和 [AI News Radar](https://github.com/LearnPrompt/ai-news-radar)，本机检索使用 [BAAI BGE](https://huggingface.co/BAAI/bge-small-zh-v1.5) 的 [Xenova ONNX 转换版](https://huggingface.co/Xenova/bge-small-zh-v1.5)。第三方组件保留各自许可。详见[项目与素材来源](https://github.com/Astumble/Vivian/blob/v0.8.3-agent/THIRD_PARTY_NOTICES.md)和[逐包依赖清单](https://github.com/Astumble/Vivian/blob/v0.8.3-agent/docs/DEPENDENCIES-0.8.3.md)。
 
-1. 从发行页下载 `Vivian_0.8.3_20270101_win-source.zip` 和同名校验文件。用 PowerShell 执行 `Get-FileHash -Algorithm SHA256 .\Vivian_0.8.3_20270101_win-source.zip`，核对无误后解压。
-2. 保留 [windows](windows/) 下两个同级目录的名称。按构建说明准备 Python 3.14.7、uv、npm、PowerShell 7 和 BGE 中文模型。主程序和监测器各建一个虚拟环境。
-3. 在工作台使用“查记忆”可进行本机检索。在线对话需单独配置服务并确认数据范围与费用。语音、角色和设备能力依赖相应授权与资源。
+## 开发者源码
 
-## 如何读图
+[下载源码 ZIP](https://github.com/Astumble/Vivian/releases/download/v0.8.3-agent/VivianAgent_0.8.3_20270101_win-source.zip) · [源码校验文件](https://github.com/Astumble/Vivian/releases/download/v0.8.3-agent/VivianAgent_0.8.3_20270101_win-source.zip.sha256) · [构建说明](https://github.com/Astumble/Vivian/blob/v0.8.3-agent/windows/Vivian_0.8.3_20270101_win/README.md)
 
-![年度合成数据导入后，监测器显示 1,001 个会话和 1,024 个可见节点](docs/releases/v0.8.3/annual.jpg)
+源码 ZIP 和 GitHub 自动生成的 `Source code` 均需自行构建。若要直接运行，请选上方的免安装包。`.zip.sha256` 是校验用的文本文件。可在 PowerShell 执行 `Get-FileHash -Algorithm SHA256 .\VivianAgent_0.8.3_20270101_win-x64-portable.zip` 并与同名校验文件对照。校验源码时换成源码包的文件名。
 
-图一是查询前的现场。1,000 个合成历史会话共 50,000 轮，另有一个空白提问会话。右上角的 1,024 是本次可见轮数。每个蓝点代表一轮对话的向量投影，细线连接同一会话中的相邻轮次。
+## 验证和已知限制
 
-![一次查询的投影与关联节点](docs/releases/v0.8.3/random-27.jpg)
+在新解压目录、隔离数据和精简 PATH 下，已核对离屏窗口启动、正常退出、本地 BGE 推理、模拟服务对话和记忆检索。另通过 36 项离线检查和 7 项画布测试，其中一项基准检查在独立测试副本中另备数据。没有使用真实在线模型、外接设备或全新安装的 Windows 验证。
 
-图二是一次本机检索。橙色标记问题，绿色标记返回的证据。这次检索用时 152.5 毫秒，右上角的 3 FPS 是图形刷新读数。两者反映不同环节，单张图不能说明持续交互性能。测试使用合成材料和本机模拟回复，未评测外部模型回答质量。
+远距离缩放时工作流卡片可能暂时缺失。改写问题或追问历史时，旧决定可能排在新决定之前。请结合来源核对。
 
-## 已知问题
-
-大图刷新可能掉帧，工作流在远距离缩放时可能出现卡片缺失。改写提问时仍可能把旧决定排在最新决定之前。升级前请备份自己的工作区。旧版与新版可能共用 0.8 数据目录，建议先用隔离副本验证。
-
-[上一公开版 0.8.1](https://github.com/Astumble/Vivian/releases/tag/v0.8.1) · [所有发行版](https://github.com/Astumble/Vivian/releases) · [全部标签](https://github.com/Astumble/Vivian/tags) · [发布规范](GitHub版本管理和上传规范.md) · [贡献说明](CONTRIBUTING.md)
-
-仓库根目录早期开发树仅供追溯。当前桌面程序的入口在 [windows/Vivian_0.8.3_20270101_win](windows/Vivian_0.8.3_20270101_win/)。
+[版本记录](CHANGELOG.md) · [当前源码](windows/Vivian_0.8.3_20270101_win/) · [贡献说明](CONTRIBUTING.md) · [发布规范](GitHub版本管理和上传规范.md) · [历史发行](https://github.com/Astumble/Vivian/releases)

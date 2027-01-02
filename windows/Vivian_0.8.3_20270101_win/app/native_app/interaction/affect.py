@@ -15,24 +15,7 @@ _active = {}
 _row = {}
 _cutoff = 0.
 _worker = None
-_version = _delivered = _revision = _last_stop = _announced = 0
-
-
-def _announce_locked(version, row):
-    """Queue a signal before a synchronous draft or async listener can use it."""
-    global _announced
-    if version <= _announced:
-        return
-    previous, _announced = _announced, version
-    try:
-        from native_app.inspector_feed import sample
-
-        # Only the non-blocking numeric queue lives here. No callbacks or IPC.
-        if previous < _last_stop < version:
-            sample("affect", "stopped")
-        sample("affect", "update" if row else "stopped", **deepcopy(row))
-    except Exception:
-        pass  # Optional inspector unavailable.
+_version = _delivered = _revision = _last_stop = 0
 
 
 def _notify():
@@ -52,7 +35,6 @@ def _notify():
             version = _last_stop if _last_stop > _delivered else _version
             _delivered = version
             row = {} if version == _last_stop else _row
-            _announce_locked(version, row)
             receivers = [k for k, (since, _) in _subscribers.items() if since < version]
         for key in receivers:
             with _changed:
@@ -141,7 +123,6 @@ class Source:
 def latest():
     with _changed:
         _expire(time.monotonic())
-        _announce_locked(_version, _row)
         return deepcopy(_row)
 
 

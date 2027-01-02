@@ -38,10 +38,10 @@ def _desktop_handler(service, token, options=None):
             wb.turns.store.recover_interrupted()
             wb.flows.recover_interrupted()
             wb.turns.conversation = ConversationPanel(wb)
-            memory = MemoryPanel(wb, active=False)
+            memory = MemoryPanel(wb)
             return local, {"/desktop/studio": Studio(wb), "/desktop/seats": local.dispatcher,
                            "/desktop/conversation": wb.turns.conversation,
-                           "/desktop/memory": memory, "/desktop/inspector/focus": memory.selection}
+                           "/desktop/memory": memory, "/desktop/memory/focus": memory.selection}
         except Exception:
             close_workbench(wb)
             raise
@@ -50,7 +50,8 @@ def _desktop_handler(service, token, options=None):
     panels = {"/desktop/studio": tabs, "/desktop/seats": service.dispatcher,
               "/desktop/conversation": ConversationPanel(service.workbench),
               "/desktop/memory": MemoryPanel(service.workbench)}
-    panels["/desktop/inspector/focus"] = panels["/desktop/memory"].selection
+
+    panels["/desktop/memory/focus"] = panels["/desktop/memory"].selection
 
     class DesktopHandler(_Handler):
         companion = Room(service.workbench.workspace)
@@ -198,4 +199,3 @@ def run(*, adapters=None, memory_registry=None):
 
 if __name__ == "__main__":
     raise SystemExit(run())
-

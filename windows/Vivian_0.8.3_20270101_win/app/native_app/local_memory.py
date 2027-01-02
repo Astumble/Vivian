@@ -3,17 +3,13 @@ from vivian_agent.application.memory_v7.privacy import disclose
 from vivian_agent.extensions.agents.vivian import memory_for, memory_home
 
 
-class InspectorSelection:
+class MemorySelection:
     """Selection-only desktop bridge. It cannot start a search or write memory."""
 
-    def __init__(self, workbench, *, active=True):
+    def __init__(self, workbench):
         self.wb = workbench
-        from native_app.inspector_feed import vector_event
-        if active:
-            vector_event("bind", workbench)
 
     def request(self, data):
-        from native_app.inspector_feed import vector_event
         from vivian_agent.workbench.contract import valid_note_id
         if not isinstance(data, dict) or data.keys() != {"note"}:
             raise ValueError("INVALID_NOTE")
@@ -23,13 +19,13 @@ class InspectorSelection:
         latest = getattr(self.wb, "_last_recall", None)
         if latest and latest[0] != note:
             self.wb._last_recall = None
-        return dict(ok=True, enabled=bool(vector_event("focus", self.wb, note)))
+        return dict(ok=True, enabled=True)
 
 
 class MemoryPanel:
-    def __init__(self, workbench, *, active=True):
+    def __init__(self, workbench):
         self.wb = workbench
-        self.selection = InspectorSelection(workbench, active=active)
+        self.selection = MemorySelection(workbench)
 
     def request(self, data):
         action = data["action"]

@@ -1,7 +1,6 @@
 """A time-conditioned continuous control regressor. No action IDs or pose lookup."""
 from itertools import count
 import math
-import time
 
 import numpy as np
 
@@ -13,14 +12,6 @@ LIMITS = (24, 21, 22, 11, .95, .92, 1, 1, 1, .85)
 SHAPES = ((12, 32), (32,), (32, 10), (10,))
 PHASE = np.linspace(0., 1., 17)
 operations = count(1)
-
-
-def report(phase: str, **values) -> None:
-    try:
-        from native_app.inspector_feed import sample
-        sample("motion", phase, **values)
-    except Exception:
-        pass  # Monitoring is optional and must not break animation.
 
 
 def normalized(row: list, width: int = 8) -> list:
@@ -106,7 +97,6 @@ def fit(seed: int, *, clips=(), progress=None, opid: int = 0) -> dict:
         if not math.isfinite(loss + grad):
             raise ValueError("训练出现非有限数值")
         sampled = k == 1 or k % 60 == 0
-        before = [w.copy() for w in weights] if sampled and opid else None
         for i, g in enumerate(grads):
             m[i] = .9*m[i] + .1*g
             v[i] = .999*v[i] + .001*g*g
@@ -115,11 +105,6 @@ def fit(seed: int, *, clips=(), progress=None, opid: int = 0) -> dict:
         if sampled:
             if progress:
                 progress(round(96*k/steps))
-            if before is not None:
-                # loss and gradients precede Adam. Measure the actual step, including both biases.
-                delta = _norm(w - old for w, old in zip(weights, before))
-                report("train", opid=opid, steps=k, loss=loss, grad=grad, progress=k/steps,
-                       val=mse(vx, vy), delta=delta, layers=[_norm(grads[:2]), _norm(grads[2:])])
     info.update(loss=mse(x, y), validation=mse(vx, vy), steps=steps, grad=grad)
     if clips:
         info["authored_loss"] = mse(cx, cy)
@@ -138,16 +123,8 @@ def load_weights(path) -> dict:
 
 def predict(model: dict, signal: list, *, opid: int = 0, parent: int = 0) -> list:
     x = _features(np.tile(normalized(signal), (len(PHASE), 1)), PHASE)
-    start = time.perf_counter()
-    h, raw, points = _forward([np.asarray(w) for w in model["weights"]], x)
-    ms = (time.perf_counter()-start)*1000
+    _, _, points = _forward([np.asarray(w) for w in model["weights"]], x)
     points[[0, -1]] = 0  # Exact neutral boundaries, including floating point sin(pi).
-    if opid:
-        for i in (4, 8, 12):
-            report("step", opid=opid, inputs=x[i].tolist(), hidden=h[i].tolist(),
-                   controls=raw[i].tolist(), ms=ms, progress=float(PHASE[i]),
-                   **({"trace": points[:, 0].tolist()} if i == 12 else {}),
-                   **({"parent": parent} if parent else {}))
     return points.tolist()
 
 

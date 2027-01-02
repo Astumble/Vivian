@@ -7,7 +7,6 @@ from threading import Lock
 
 import numpy as np
 
-from ..interaction import voice_probe
 
 VOICE_MODEL = (
     Path(__file__).resolve().parents[3]
@@ -88,13 +87,10 @@ def _signal(x, rate):
 
 def _encode(session, signal, step):
     features = _fbank(signal)
-    started = voice_probe.start()
     embedding = session.run(["embedding"], {"x": features[None]})[0][0]
     norm = np.linalg.norm(embedding)
     if not np.isfinite(norm) or norm <= 1e-7:
         raise ValueError("音色信息不足")
-    if started is not None:
-        voice_probe.cam(started, step, embedding, norm, len(features))
     return embedding / norm
 
 

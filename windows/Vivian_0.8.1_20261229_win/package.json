@@ -1,6 +1,0 @@
-{
-  "dependencies": {
-    "@deepseek-ai/dsh": "0.4.0-rc.1",
-    "node-win-x64": "26.13.1"
-  }
-}

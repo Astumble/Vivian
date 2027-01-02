@@ -12,7 +12,6 @@ import time
 import wave
 from uuid import uuid4
 from .audio import read_wav
-from . import voice_probe
 
 GSV = Path(r"D:\Tools\GPT-SoVITS")
 PYTHON = GSV / "runtime/python.exe"
@@ -116,9 +115,6 @@ class Worker:
         with self.lock, mmap.mmap(-1, 2, tagname=tag) if tag else nullcontext() as signal:
             if tag:
                 payload = dict(payload, cancel_channel=tag)
-            observe = payload.get("op") in ("asr", "tts") and voice_probe.online()
-            if observe:
-                payload = dict(payload, observe=True)
             with self.guard:
                 if self.closed or stop():
                     raise InterruptedError()
@@ -127,23 +123,10 @@ class Worker:
                 p, messages = self.proc, self.messages
                 p.stdin.write((json.dumps(payload) + "\n").encode())
                 p.stdin.flush()
-            def reply(timeout, publish):
-                # Keep progress on the caller thread with its operation context. During
-                # cancellation drain through the terminal reply, never just one pulse.
-                until = time.monotonic() + timeout
-                while True:
-                    packet = messages.get(timeout=max(0, until - time.monotonic()))
-                    if not packet or "pulse" not in packet:
-                        return packet
-                    if publish:
-                        voice_probe.forward(packet["pulse"], p.pid)
-                    if time.monotonic() >= until:
-                        raise queue.Empty
-
             deadline = time.monotonic() + 240
             while not stop():
                 try:
-                    result = reply(0.05, observe)
+                    result = messages.get(timeout=0.05)
                 except queue.Empty:
                     if time.monotonic() > deadline:
                         self.stop()
@@ -163,7 +146,7 @@ class Worker:
                 try:
                     # Only one RPC is in flight. Consume its reply before unlocking,
                     # including a normal result that raced this cancellation.
-                    if reply(5.0, False) is not None:
+                    if messages.get(timeout=5.0) is not None:
                         raise InterruptedError()
                 except queue.Empty:
                     pass

@@ -3,9 +3,7 @@
 from contextlib import contextmanager
 import ctypes as c
 from threading import Lock
-import time
 
-from native_app import inspector_feed
 
 import numpy as np
 import win32api
@@ -54,49 +52,24 @@ def input_failure(exc: Exception, shared: bool, received: bool) -> tuple[int, st
 
 
 class CaptureProgress:
-    """One input attempt. Report counts only, never device identities or input."""
+    """One input attempt. Keep frame counts local to the session."""
 
     def __init__(self, mode: int) -> None:
         self.mode = mode
         self.count = 0
-        self.next_update = 0.
         self.closed = False
         self.lock = Lock()
-        self._send("start", 0)
-
-    def _send(self, phase: str, reason: int, **metrics: float | int) -> None:
-        try:
-            inspector_feed.sample("capture", phase, mode=self.mode, reason=reason, count=self.count, **metrics)
-        except Exception:
-            # Optional inspector availability must not affect capture or cleanup.
-            pass
 
     def frame(self, *, ms=None, hits=None, dimension=None, score=None) -> None:
         with self.lock:
             if self.closed:
                 return
             self.count += 1
-            now = time.monotonic()
-            if now >= self.next_update:
-                metrics = {}
-                if self.mode == 3 and type(ms) in (int, float) and 0 <= ms < 60000 and (
-                    type(hits) is int and 0 <= hits <= 2
-                ):
-                    metrics.update(ms=ms, hits=hits)
-                    if (hits == 1 and type(dimension) is int and 0 < dimension <= 1024
-                            and type(score) in (int, float) and 0 <= score <= 1):
-                        metrics.update(dimension=dimension, score=score)
-                self._send("running", 0, **metrics)
-                self.next_update = now + 2
 
     def finish(self, reason: int = 0, *, steps: int = 0, ms: int = 0) -> None:
         with self.lock:
             if not self.closed:
                 self.closed = True
-                if self.mode == 3 and reason and steps:
-                    self._send("failed", reason, steps=steps, ms=ms)
-                else:
-                    self._send("failed" if reason else "stopped", reason)
 
 
 class InputCaps(c.Structure):

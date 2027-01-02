@@ -51,7 +51,7 @@ function followSelection(){
         const next=desired;
         const headers={"content-type":"application/json"};
         if(next.tab)headers["X-Vivian-Diagram"]=next.tab;
-        const reply=await api("/desktop/inspector/focus",{
+        const reply=await api("/desktop/memory/focus",{
           method:"POST",headers,body:JSON.stringify({note:next.note})
         });
         if(!reply?.ok){
@@ -64,7 +64,7 @@ function followSelection(){
     }finally{pending=false}
   }
   on("active-diagram",sync);
-  on("inspector-selection",sync);
+  on("memory-selection",sync);
   on("note-selected",()=>{file=false;sync()});
   on("open-file",()=>{file=true;sync()});
   on("preview-closed",()=>{file=false;sync()});
